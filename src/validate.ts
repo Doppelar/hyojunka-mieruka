@@ -1,6 +1,6 @@
 // 読み込んだ JSON の型を実行時に確かめる。問題があれば該当レコードを返し、正常なデータに見せかけない。
 import type {
-  Comparison, Dataset, DataIssue, Metadata, Prefecture, Source,
+  AppData, Comparison, Dataset, DataIssue, Metadata, Prefecture, Source,
 } from "./types";
 
 const BASES = ["actual", "budget", "estimate", "counterfactual", "unknown", "estimated_baseline", "survey_baseline"];
@@ -174,4 +174,45 @@ export function validateDataset(raw: {
   const issues = [...cm.issues, ...cc.issues, ...cp.issues, ...cs.issues];
   if (issues.length || !metadata) return { dataset: null, issues };
   return { dataset: { metadata, comparisons, prefectures, sources }, issues };
+}
+
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+const isStrArr = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+
+/** /api/dataset の応答を検証する。基本の4データに加え、年度別の観測値・合計の形と参照を確かめる */
+export function validateApi(body: unknown): { data: AppData | null; issues: DataIssue[] } {
+  const api = "/api/dataset";
+  if (!isObj(body)) return { data: null, issues: [{ file: api, recordId: null, field: null, message: "応答がオブジェクトではありません" }] };
+  if (typeof body.error === "string") return { data: null, issues: [{ file: api, recordId: null, field: null, message: body.error }] };
+  const { dataset, issues } = validateDataset({
+    metadata: body.metadata, comparisons: body.comparisons, prefectures: body.prefectures, sources: body.sources,
+  });
+  const c = new Checker(api);
+  if (!isStrArr(body.gyomu)) c.fail(null, "gyomu", "業務名の配列ではありません");
+  const compIds = new Set(dataset?.comparisons.map((x) => x.id) ?? []);
+  const arr = (k: string) => (Array.isArray(body[k]) ? (body[k] as unknown[]) : (c.fail(null, k, "配列ではありません"), []));
+  for (const o of arr("observations")) {
+    if (!isObj(o)) { c.fail(null, "observations", "行がオブジェクトではありません"); continue; }
+    const id = typeof o.comparison_id === "string" ? o.comparison_id : null;
+    if (!id || !compIds.has(id)) c.fail(id, "comparison_id", "比較レコードに対応しません");
+    if (!isNum(o.fiscal_year) || !Number.isInteger(o.fiscal_year)) c.fail(id, "fiscal_year", "年度が整数ではありません");
+    if (!isNum(o.amount_yen) || !Number.isInteger(o.amount_yen) || o.amount_yen < 0) c.fail(id, "amount_yen", "金額が0以上の整数円ではありません");
+    if (o.side !== "before" && o.side !== "after") c.fail(id, "side", "before / after ではありません");
+    if (typeof o.basis !== "string" || !BASES.includes(o.basis) || o.basis === "counterfactual") c.fail(id, "basis", "値の種類が不正です");
+  }
+  for (const t of arr("fiscalTotals")) {
+    if (!isObj(t) || !isNum(t.fiscal_year) || !isNum(t.total_yen) || !isNum(t.count) || !isObj(t.by_basis) || !isStrArr(t.comparison_ids))
+      c.fail(null, "fiscalTotals", "年度別合計の行の形が不正です");
+  }
+  for (const t of arr("pairedTotals")) {
+    if (!isObj(t) || !isNum(t.before_fiscal_year) || !isNum(t.after_fiscal_year) || !isNum(t.before_yen) || !isNum(t.after_yen) || !isStrArr(t.comparison_ids))
+      c.fail(null, "pairedTotals", "前後がそろう組の合計の行の形が不正です");
+  }
+  for (const t of arr("prefMunicipalities")) {
+    if (!isObj(t) || typeof t.pref_code !== "string" || !isNum(t.municipalities) || !isNum(t.tokutei_municipalities) || !isNum(t.tokutei_systems))
+      c.fail(null, "prefMunicipalities", "市区町村の集計の行の形が不正です");
+  }
+  const all = [...issues, ...c.issues];
+  if (!dataset || all.length) return { data: null, issues: all };
+  return { data: { ...dataset, ...(body as unknown as Omit<AppData, keyof Dataset>) }, issues: [] };
 }

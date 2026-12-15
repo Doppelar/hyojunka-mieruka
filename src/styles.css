@@ -164,3 +164,50 @@ tbody th { font-weight: 600; }
   .figs { grid-template-columns: 1fr 1fr; }
   .figs .v { font-size: 1.25rem; }
 }
+
+/* 地図 */
+.map { width: 100%; height: auto; display: block; background: #f7f9fc; border-radius: 10px; }
+.map-ph { min-height: 200px; }
+.map .area { fill: var(--c, #dfe2e7); stroke: #fff; stroke-width: .6; cursor: pointer; transition: opacity .15s; }
+.map.muni .area { stroke-width: .8; }
+.map .area:hover { opacity: .8; }
+.map .area:focus-visible { outline: none; stroke: var(--focus); stroke-width: 2.5; }
+.map .sel-outline { fill: none; stroke: var(--ink); stroke-width: 2.5; pointer-events: none; }
+.map .inset { fill: #fff; stroke: var(--line); }
+.map .inset-label { font-size: 13px; fill: var(--ink-2); }
+.credit { font-size: .75rem; color: var(--ink-2); margin: 4px 0 12px; }
+.seq0 { --c: #eef1f5; --t: #3d4552; }
+.seq1 { --c: #c6d7ee; --t: #0b1a33; }
+.seq2 { --c: #8fb2dd; --t: #0b1a33; }
+.seq3 { --c: #4f80c0; --t: #fff; }
+.seq4 { --c: #1d4e89; --t: #fff; }
+.rec-yes { --c: #1d4e89; }
+.rec-no { --c: #dfe2e7; }
+.sw[class*="seq"], .sw.rec-yes, .sw.rec-no { background: var(--c); border: 1px solid #c9ced6; }
+fieldset.layer { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+fieldset.layer legend { font-weight: 700; font-size: .9rem; padding: 0; margin-bottom: 4px; width: 100%; }
+fieldset.layer label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+fieldset.layer input { width: 18px; height: 18px; }
+.pref-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin-bottom: 16px; }
+.pref { min-height: 62px; padding: 6px 8px; }
+.muni-section { margin-top: 8px; scroll-margin-top: 64px; }
+.muni-detail h4 { margin: 0; font-size: 1.05rem; }
+.muni-detail h5 { margin: 12px 0 4px; font-size: .92rem; }
+button.link.offmap, button.link.inline { margin: 0 8px 0 0; padding: 2px 0; }
+
+/* 年度別 */
+.caution { font-size: .9rem; margin: 0 0 16px; padding-left: 1.2em; max-width: 60em; }
+.caution li { margin-bottom: 4px; }
+.bar-row.static { cursor: default; }
+.bar-row.static:hover { background: #fff; }
+.fy-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.fy-row .bar-head span:nth-child(2) { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stack { display: flex; gap: 2px; height: 20px; margin: 6px 0; }
+.seg { height: 100%; border-radius: 0; }
+.seg:last-child { border-radius: 0 4px 4px 0; }
+.basis-actual { background: #2a6fc9; }
+.basis-budget { background: #0f9d8a; }
+.basis-estimate { background: #d98a1c; }
+.basis-unknown { background: #8a6cd6; }
+.map .area.cov-not_confirmed { fill: #d3d8e0; }
+.map .area.seq0, .map .area.rec-no { fill: #dde1e8; }

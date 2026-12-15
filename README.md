@@ -4,37 +4,56 @@
 
 - 全国推計（デジタル庁）と中核市59市の調査の概要
 - 自治体・業務別の移行前後の費用比較（実績・予算・試算・見込みを区別）
-- 47都道府県のデータ確認状況（「未確認」は0や「増加なし」とは扱いません）
+- 都道府県の地図（費用データの確認状況／移行期限に間に合わないシステムがある市区町村の割合）
+- 都道府県ごとの市区町村の地図（費用の比較レコード／特定移行支援システムの業務数）
+- 年度別の集計（年度と金額が資料にある値をDBで年度ごとに合計）
 - 各数値の出典・注記、表示中データの JSON / CSV 保存
 
-ログイン、データベース、AI API、課金、自動投稿は使いません。`public/data/` の JSON を読み込んで表示するだけです。
+「未確認」は0や「増加なし」とは扱いません。
+
+## しくみ
+
+GitHub（Doppelar/hyojunka-mieruka）→ Vercel（https://hyojunka-mieruka.vercel.app）→ Neon（PostgreSQL）。
+
+| 場所 | 役割 |
+| --- | --- |
+| `data/*.json` | 元データ（比較20件・47都道府県・出典25件・メタデータ） |
+| `data/tokutei-data.js` | 総務省の団体コード表とデジタル庁「特定移行支援システム一覧」から作った市区町村データ（`tools/build-tokutei.cjs` で `data/raw/` のExcelから生成） |
+| `db/schema.sql` | テーブルとビュー（`fiscal_year_totals`・`paired_totals` が年度別の合計） |
+| `tools/seed.ts` | `data/` を検証してNeonに入れ直し、DBの合計とアプリの計算が一致するか確かめる |
+| `api/dataset.ts`, `api/municipalities.ts` | Vercel Functions。Neonから読んで返す |
+| `public/geo/` | 地図のSVGパス（`tools/build-geo.mjs` で生成） |
+| `src/` | React + TypeScript の画面 |
+
+画面は起動時に `/api/dataset` を読み、型・参照・金額を検証します。問題があればグラフと数値は出さずに、問題の一覧を表示します。
 
 ## ローカルで動かす
 
-Node.js 20 以上（確認は v24.22.1）。
+Node.js 20 以上（確認は v24.22.1）と Vercel CLI。
 
 ```bash
-npm ci          # package-lock.json どおりに依存を入れる
-npm run dev     # 開発サーバー（http://localhost:5173）
-npm run build   # dist/ に静的ファイルを出力
-npm run preview # dist/ を確認用に配信
+npm ci
+vercel link                          # 初回のみ。Vercelのプロジェクトにつなぐ
+vercel env pull .env.local           # DATABASE_URL を取得（コミットしない）
+node --env-file=.env.local tools/seed.ts   # data/ を検証してNeonに入れる
+vercel dev                           # 画面とAPIをまとめて起動（http://localhost:3000）
 ```
 
-`dist/` は相対パスで作るので、任意の静的ホスティングやサブディレクトリにそのまま置けます。
+`npm run dev`（Vite単体）ではAPIが動かないため、データ読み込みエラーの画面になります。
 
-## データ
+## データの更新
 
-| ファイル | 内容 |
-| --- | --- |
-| `public/data/metadata.json` | 対象範囲・基準日・丸めの注記 |
-| `public/data/comparisons.json` | 比較レコード 20件 |
-| `public/data/prefectures.json` | 47都道府県の確認状況 |
-| `public/data/sources.json` | 出典 25件 |
-| `public/data/*.csv` | 同梱CSV（参考） |
+1. `data/*.json` を直す（値を推測で埋めない）
+2. `npm test` と `node --env-file=.env.local tools/seed.ts`
+3. main に push すると Vercel が本番に反映
 
-読み込み時に型・列挙値・整数円・参照（source_ids / comparison_ids / 都道府県コード）を検査します。問題があれば、グラフと数値は出さずに、ファイル・レコード・項目・内容の一覧を表示します。
+地図の作り直し：smartnews-smri/japan-topography の `topojson/s0010/N03-21_NN_210101.json`（47件）と `topojson/s0001/prefectures.json` を1つのフォルダ（後者は `s0001/` の下）に置き、`node tools/build-geo.mjs <フォルダ>`。
 
-指示書の写しは `docs-指示書.md` にあります。
+## 指示書から変えた点（依頼による）
+
+- 静的JSONではなく、Neon のデータベースから読む
+- 年度が分かっている金額は年度ごとにDBへ入れ、年度別に合計する。ただし、全国推計・中核市集計・県や地域の調査（個別の自治体と重なる）と、旧システム継続の仮定値は合計に入れない。年度ごとに顔ぶれが違うことを画面に明記し、同じ顔ぶれどうしの「前後がそろう組の合計」も出す
+- 都道府県は地図で示し、市区町村ごとの地図を加えた
 
 ## 計算のきまり
 
@@ -43,7 +62,7 @@ npm run preview # dist/ を確認用に配信
 - 総額比 = 移行後 ÷ 移行前（移行前が null または 0 なら「計算不能」）
 - 増減率 = (総額比 − 1) × 100
 - 資料記載の倍率は上書きせず、計算した総額比と並べて表示
-- 合計・平均・順位・時系列は作りません（全レコードで eligible_for_sum / eligible_for_time_series が false）
+- 平均・順位・時系列は作りません。合計は「年度別の集計」だけで、上の条件で行います
 
 ## 実施した確認
 
@@ -51,9 +70,10 @@ npm run preview # dist/ を確認用に配信
 | --- | --- | --- |
 | 型チェック | `npm run typecheck` | 通過 |
 | ビルド | `npm run build` | 通過 |
-| 受け入れテスト | `npm test`（`tests/acceptance.test.tsx`、21件） | 全件通過 |
+| テスト | `npm test`（`tests/acceptance.test.tsx`・`tests/fiscal.test.ts`、29件） | 全件通過 |
+| DB | `tools/seed.ts` でビューの合計とアプリの計算を突き合わせ | 一致 |
 | Lint | `npx oxlint src tests` | エラー0（Fast Refresh の警告2件のみ） |
-| ブラウザ | 1366×900 と 390×844 で4画面を表示 | コンソールエラーなし、横はみ出しなし |
+| ブラウザ | 1366×900 と 390×844 で全画面・地図・市区町村を表示 | コンソールエラーなし、横はみ出しなし |
 
 テストで確かめている主な項目:
 

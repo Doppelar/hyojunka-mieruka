@@ -126,3 +126,56 @@ export interface DataIssue {
   field: string | null;
   message: string;
 }
+
+/** /api/dataset の追加分（年度別の観測値と、DBで計算した合計） */
+export interface Observation {
+  comparison_id: string;
+  label: string;
+  municipality_code: string | null;
+  pref_code: string;
+  side: "before" | "after";
+  fiscal_year: number;
+  amount_yen: number;
+  basis: Basis;
+}
+
+export interface FiscalTotalRow {
+  fiscal_year: number;
+  total_yen: number;
+  count: number;
+  by_basis: Partial<Record<Basis, number>>;
+  comparison_ids: string[];
+}
+
+export interface PairedTotalRow {
+  before_fiscal_year: number;
+  after_fiscal_year: number;
+  before_yen: number;
+  after_yen: number;
+  count: number;
+  comparison_ids: string[];
+}
+
+/** 都道府県ごとの市区町村数と、特定移行支援システム（移行期限に間に合わない見込みのシステム）の数 */
+export interface PrefMunicipalitySummary {
+  pref_code: string;
+  municipalities: number;
+  tokutei_municipalities: number;
+  tokutei_systems: number;
+}
+
+export interface AppData extends Dataset {
+  gyomu: string[];
+  observations: Observation[];
+  fiscalTotals: FiscalTotalRow[];
+  pairedTotals: PairedTotalRow[];
+  prefMunicipalities: PrefMunicipalitySummary[];
+}
+
+export interface MunicipalityRow {
+  code: string;
+  name: string;
+  kind: string;
+  tokutei_flags: string;
+  comparison_ids: string[];
+}

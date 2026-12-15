@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Dataset, DataIssue } from "./types";
-import { validateDataset } from "./validate";
+import type { AppData, DataIssue } from "./types";
+import { validateApi } from "./validate";
 import { EMPTY_FILTERS, isCounterfactual, type Filters } from "./filter";
 import type { SourceMap } from "./components";
 import { Overview } from "./views/Overview";
 import { Compare } from "./views/Compare";
 import { Prefectures } from "./views/Prefectures";
 import { SourcesView } from "./views/SourcesView";
+import { Years } from "./views/Years";
 
 const TABS = [
   { id: "overview", label: "全国の概況" },
   { id: "compare", label: "自治体・業務の比較" },
-  { id: "prefectures", label: "都道府県の確認状況" },
+  { id: "prefectures", label: "都道府県・市区町村の地図" },
+  { id: "years", label: "年度別の集計" },
   { id: "sources", label: "出典とデータ" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -20,18 +22,26 @@ const tabFromHash = (): TabId => TABS.find((t) => t.id === location.hash.slice(1
 type LoadState =
   | { kind: "loading" }
   | { kind: "error"; issues: DataIssue[] }
-  | { kind: "ready"; data: Dataset };
+  | { kind: "ready"; data: AppData };
 
-const FILES = ["metadata.json", "comparisons.json", "prefectures.json", "sources.json"] as const;
+const API = "/api/dataset";
 
-async function loadJson(name: string): Promise<unknown> {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`);
-  if (!res.ok) throw new Error(`読み込めません（HTTP ${res.status}）`);
+async function loadDataset(): Promise<LoadState> {
+  let res: Response;
   try {
-    return await res.json();
+    res = await fetch(API);
   } catch {
-    throw new Error("JSONとして読めません");
+    return { kind: "error", issues: [{ file: API, recordId: null, field: null, message: "サーバーに接続できません" }] };
   }
+  let body: unknown;
+  try {
+    body = await res.json();
+  } catch {
+    return { kind: "error", issues: [{ file: API, recordId: null, field: null, message: `JSONとして読めません（HTTP ${res.status}）` }] };
+  }
+  const { data, issues } = validateApi(body);
+  if (!res.ok && issues.length === 0) issues.push({ file: API, recordId: null, field: null, message: `HTTP ${res.status}` });
+  return data && res.ok ? { kind: "ready", data } : { kind: "error", issues };
 }
 
 export default function App() {
@@ -42,17 +52,7 @@ export default function App() {
   const [prefCode, setPrefCode] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.allSettled(FILES.map(loadJson)).then((rs) => {
-      const failed: DataIssue[] = rs.flatMap((r, i) =>
-        r.status === "rejected"
-          ? [{ file: FILES[i], recordId: null, field: null, message: r.reason instanceof Error ? r.reason.message : String(r.reason) }]
-          : [],
-      );
-      if (failed.length) return setState({ kind: "error", issues: failed });
-      const [metadata, comparisons, prefectures, sources] = rs.map((r) => (r as PromiseFulfilledResult<unknown>).value);
-      const { dataset, issues } = validateDataset({ metadata, comparisons, prefectures, sources });
-      setState(dataset ? { kind: "ready", data: dataset } : { kind: "error", issues });
-    });
+    loadDataset().then(setState);
   }, []);
 
   useEffect(() => {
@@ -88,7 +88,7 @@ export default function App() {
       <header className="top">
         <div className="wrap">
           <h1>自治体システム標準化 費用の見える化</h1>
-          <p className="asof">データ基準日 2026年12月16日 ／ 47都道府県の公開資料の確認状況と20件の比較事例（全国全市区町村の決算の網羅ではありません）</p>
+          <p className="asof">データ基準日 2026年12月16日 ／ データベース（Neon）に入れた47都道府県・1,741市区町村・20件の比較事例（全国全市区町村の決算の網羅ではありません）</p>
         </div>
         <nav className="tabs" aria-label="画面の切り替え">
           <div className="wrap">
@@ -112,6 +112,7 @@ export default function App() {
             {tab === "prefectures" && (
               <Prefectures data={state.data} sources={sources} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
             )}
+            {tab === "years" && <Years data={state.data} openComparison={openComparison} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}
           </>
         )}

@@ -8,7 +8,7 @@ import { csvCell, toCsv } from "../src/exporters";
 import { AmountBars, ComparisonDetail, RatioDots, sourceName, type SourceMap } from "../src/components";
 import type { Comparison, Dataset } from "../src/types";
 
-const read = (f: string) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), "utf8"));
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const raw = {
   metadata: read("metadata.json"),
   comparisons: read("comparisons.json"),

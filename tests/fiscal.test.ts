@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { fiscalYearTotals, MUNICIPALITY_LINKS, observationsFrom, pairedTotals } from "../src/fiscal";
+import { validateApi } from "../src/validate";
+import type { Comparison } from "../src/types";
+
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
+const comparisons = read("comparisons.json") as Comparison[];
+const obs = observationsFrom(comparisons);
+
+describe("年度別の観測値", () => {
+  it("年度と金額が両方ある値だけを入れる（10件）", () => {
+    expect(obs).toHaveLength(10);
+    for (const o of obs) {
+      expect(Number.isInteger(o.fiscal_year)).toBe(true);
+      expect(Number.isInteger(o.amount_yen)).toBe(true);
+    }
+  });
+  it("岩内町の移行前（金額なし）と横浜市・税の旧システム継続の仮定値は入れない", () => {
+    expect(obs.find((o) => o.comparison_id === "C004" && o.side === "before")).toBeUndefined();
+    expect(obs.find((o) => o.comparison_id === "C004" && o.side === "after")?.amount_yen).toBe(95466000);
+    expect(obs.find((o) => o.comparison_id === "C013" && o.side === "before")).toBeUndefined();
+    expect(obs.every((o) => o.basis !== "counterfactual")).toBe(true);
+  });
+  it("年度のない値（函館市・浜松市）や全国推計・地域調査は入れない", () => {
+    const ids = new Set(obs.map((o) => o.comparison_id));
+    for (const id of ["C001", "C002", "C003", "C005", "C014", "C018", "C019"]) expect(ids.has(id)).toBe(false);
+  });
+  it("自治体に結びつく値には団体コードが付く", () => {
+    expect(obs.find((o) => o.comparison_id === "C006")?.municipality_code).toBe(MUNICIPALITY_LINKS.C006.code);
+  });
+});
+
+describe("年度ごとの合計", () => {
+  it("2018・2023・2026年度の合計", () => {
+    const t = fiscalYearTotals(obs);
+    expect(t.map((x) => [x.fiscal_year, x.total_yen, x.count])).toEqual([
+      [2018, 614000000, 2],
+      [2023, 484103000, 2],
+      [2026, 2396966000, 6],
+    ]);
+    const y2026 = t[2];
+    expect(y2026.by_basis).toEqual({ budget: 1961500000, estimate: 435466000 });
+    expect(Object.values(y2026.by_basis).reduce((a, b) => a + (b ?? 0), 0)).toBe(y2026.total_yen);
+  });
+  it("前後がそろう組は年度の組み合わせごとに合計する", () => {
+    const p = pairedTotals(obs);
+    expect(p.map((x) => [x.before_fiscal_year, x.after_fiscal_year, x.before_yen, x.after_yen, x.comparison_ids.sort()])).toEqual([
+      [2018, 2026, 614000000, 400000000, ["C011", "C012"]],
+      [2023, 2026, 484103000, 1201500000, ["C006", "C010"]],
+    ]);
+  });
+});
+
+describe("/api/dataset の検証", () => {
+  const base = {
+    metadata: read("metadata.json"), comparisons, prefectures: read("prefectures.json"), sources: read("sources.json"),
+    gyomu: ["住民基本台帳"], observations: obs, fiscalTotals: fiscalYearTotals(obs), pairedTotals: pairedTotals(obs),
+    prefMunicipalities: [{ pref_code: "01", municipalities: 179, tokutei_municipalities: 50, tokutei_systems: 200 }],
+  };
+  it("正しい応答は通る", () => {
+    const r = validateApi(base);
+    expect(r.issues).toEqual([]);
+    expect(r.data?.observations).toHaveLength(10);
+  });
+  it("サーバーのエラーや壊れた行はエラー一覧になり、データを返さない", () => {
+    expect(validateApi({ error: "データベースから読み込めませんでした" }).data).toBeNull();
+    const bad = validateApi({ ...base, observations: [{ ...obs[0], amount_yen: "12" }, { ...obs[1], comparison_id: "C999" }] });
+    expect(bad.data).toBeNull();
+    expect(bad.issues.map((i) => i.field)).toEqual(expect.arrayContaining(["amount_yen", "comparison_id"]));
+  });
+});

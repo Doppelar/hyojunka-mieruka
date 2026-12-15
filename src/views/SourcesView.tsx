@@ -1,4 +1,5 @@
 import type { Dataset } from "../types";
+import { MAP_CREDIT } from "../maps";
 import { ComparisonTable, sourceName, type SourceMap } from "../components";
 import { domainOf } from "../calc";
 import { download, toCsv, toJson } from "../exporters";
@@ -37,6 +38,14 @@ export function SourcesView({ data }: { data: Dataset; sources: SourceMap }) {
           </li>
         ))}
       </ol>
+
+      <h3>地図・市区町村のデータ</h3>
+      <ul className="sources">
+        <li><a href="https://www.soumu.go.jp/denshijiti/code.html" target="_blank" rel="noopener noreferrer">総務省「全国地方公共団体コード」（令和6年1月1日現在）</a><br /><small>市区町村1,741団体の名前・区分・団体コード</small></li>
+        <li><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/c58162cb-92e5-4a43-9ad5-095b7c45100c/16aba408/20260630_policies_local_governments_doc_2.xlsx" target="_blank" rel="noopener noreferrer">デジタル庁「特定移行支援システム一覧（令和8年3月末時点）」（Excel）</a><br /><small>市区町村ごと・業務ごとの特定移行支援システムの該当。費用の値ではありません</small></li>
+        <li><a href="https://github.com/smartnews-smri/japan-topography" target="_blank" rel="noopener noreferrer">smartnews-smri/japan-topography</a><br /><small>{MAP_CREDIT}。元データ：国土交通省「国土数値情報（行政区域データ）」</small></li>
+      </ul>
+      <p className="small">データはデータベース（Neon / PostgreSQL）に入っており、年度別の合計はデータベースのビューで計算しています。</p>
 
       <h3>収録データ（比較{data.comparisons.length}件）</h3>
       <p className="dl">
