@@ -90,3 +90,60 @@ join cost_observations a on a.comparison_id = b.comparison_id and a.side = 'afte
 where b.side = 'before'
 group by b.fiscal_year, a.fiscal_year
 order by b.fiscal_year, a.fiscal_year;
+
+-- 都道府県データの記載（比較レコードにしていないもの）のうち、増減の向きが書かれているもの
+create table if not exists direction_evidence (
+  id text primary key,
+  pref_code char(2) not null references prefectures(code),
+  direction text not null check (direction in ('increase', 'decrease', 'flat')),
+  ratio_min numeric,
+  ratio_max numeric,
+  text text not null,
+  source_ids text[] not null
+);
+
+-- 自治体の年度別の財政データ（費目・金額の区分・財源つき）
+create table if not exists finance_categories (
+  key text primary key,
+  label text not null,
+  description text not null,
+  sort int not null
+);
+
+create table if not exists finance_series (
+  municipality_code char(6) not null references municipalities(code),
+  series text not null,
+  label text not null,
+  description text not null,
+  time_series_allowed boolean not null,
+  primary key (municipality_code, series)
+);
+
+create table if not exists finance_municipality_notes (
+  municipality_code char(6) primary key references municipalities(code),
+  summary text not null,
+  notes jsonb not null
+);
+
+-- amount_yen が null の行は「未確認」または「公開資料で確認できず」。0 は入れない
+create table if not exists municipal_finance (
+  id text primary key,
+  municipality_code char(6) not null,
+  series text not null,
+  fiscal_year int not null check (fiscal_year between 2000 and 2100),
+  cost_category text not null references finance_categories(key),
+  amount_kind text not null check (amount_kind in ('initial_budget', 'revised_budget', 'settlement')),
+  amount_yen bigint check (amount_yen >= 0),
+  status text not null check (status in ('confirmed', 'unconfirmed', 'not_found')),
+  carryover_included_yen bigint check (carryover_included_yen >= 0),
+  subsidy_revenue_yen bigint check (subsidy_revenue_yen >= 0),
+  general_fund_yen bigint check (general_fund_yen >= 0),
+  source_url text,
+  source_page int,
+  source_label text,
+  note text,
+  check ((status = 'confirmed') = (amount_yen is not null)),
+  check (status <> 'confirmed' or source_url is not null),
+  foreign key (municipality_code, series) references finance_series(municipality_code, series),
+  unique (municipality_code, series, fiscal_year, cost_category, amount_kind)
+);

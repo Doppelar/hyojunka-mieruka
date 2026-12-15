@@ -2,7 +2,7 @@
 // 元データ: smartnews-smri/japan-topography（国土交通省 国土数値情報「行政区域データ」を加工、簡素化1％）
 //   https://github.com/smartnews-smri/japan-topography/tree/main/data/municipality/topojson/s0010
 // 使い方: node tools/build-geo.mjs <フォルダ>（N03-21_NN_210101.json と s0001/prefectures.json を置く）
-// 出力: public/geo/japan.json（47都道府県）、public/geo/pref/NN.json（市区町村。政令市は区を合わせて1つ）
+// 出力: public/geo/japan.json（47都道府県）、public/geo/japan-muni.json（全国の市区町村）、public/geo/pref/NN.json（市区町村。政令市は区を合わせて1つ）
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,6 +44,26 @@ const pathOf = (projection) => geoPath(projection).digits(1);
   const out = { width: W, height: H, inset: { x: 20, y: 20, w: 260, h: 230, label: "沖縄県" }, prefs };
   fs.writeFileSync(path.join(outDir, "japan.json"), JSON.stringify(out));
   console.log("japan.json", (JSON.stringify(out).length / 1024).toFixed(0), "KB");
+
+  // 全国の市区町村（政令市は1つ。簡素化0.1％）。都道府県の地図と同じ投影
+  const mt = JSON.parse(fs.readFileSync(path.join(src, "s0001", "N03-21_210101_designated_city.json"), "utf8"));
+  const mfc = feature(mt, mt.objects["N03-21_210101"]);
+  const by5 = new Map(DANTAI.map((d) => [d[0].slice(0, 5), d[0]]));
+  const munis = [];
+  const unmatched = [];
+  for (const f of mfc.features) {
+    const c5 = f.properties.N03_007;
+    const code = c5 && by5.get(c5);
+    if (!code) { unmatched.push(f.properties.N03_004 ?? f.properties.N03_003 ?? "所属未定地"); continue; }
+    const proj = code.startsWith("47") ? ok : main;
+    const d = pathOf(proj)(f);
+    const c = pathOf(proj).centroid(f);
+    if (d) munis.push({ code, d, cx: Math.round(c[0]), cy: Math.round(c[1]) });
+  }
+  munis.sort((a, b) => a.code.localeCompare(b.code));
+  const mout = { width: W, height: H, inset: out.inset, munis };
+  fs.writeFileSync(path.join(outDir, "japan-muni.json"), JSON.stringify(mout));
+  console.log("japan-muni.json", munis.length, "団体", (JSON.stringify(mout).length / 1024).toFixed(0), "KB", "対応なし:", unmatched.join("、"));
 }
 
 // ---- 都道府県ごとの市区町村 ----

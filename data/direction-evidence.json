@@ -1,0 +1,46 @@
+[
+  {
+    "id": "E03",
+    "pref_code": "03",
+    "direction": "increase",
+    "ratio_min": 1.1,
+    "ratio_max": 3,
+    "text": "一部自治体への訪問聴取：おおむね1.1〜約3倍見込み。県全体の平均ではない",
+    "source_ids": [
+      "S017"
+    ]
+  },
+  {
+    "id": "E11",
+    "pref_code": "11",
+    "direction": "increase",
+    "ratio_min": null,
+    "ratio_max": null,
+    "text": "2024年12月県答弁：県および県内全市町村で現行より運用費が高くなる見込み",
+    "source_ids": [
+      "S021"
+    ]
+  },
+  {
+    "id": "E15",
+    "pref_code": "15",
+    "direction": "increase",
+    "ratio_min": null,
+    "ratio_max": null,
+    "text": "県資料：県内すべての市町村で増加見込み、一部約2.7倍。県平均ではない",
+    "source_ids": [
+      "S022"
+    ]
+  },
+  {
+    "id": "E27",
+    "pref_code": "27",
+    "direction": "increase",
+    "ratio_min": null,
+    "ratio_max": null,
+    "text": "府要望書で移行・運用経費の増大を確認。府全体の総額・平均は未確認",
+    "source_ids": [
+      "S023"
+    ]
+  }
+]

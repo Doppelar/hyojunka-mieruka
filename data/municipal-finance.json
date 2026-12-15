@@ -1,0 +1,264 @@
+{
+  "data_as_of": "2026-12-16",
+  "categories": [
+    {
+      "key": "migration_build",
+      "label": "移行・構築費",
+      "description": "データ移行、システム設定、接続・テストなど"
+    },
+    {
+      "key": "app_license",
+      "label": "アプリ利用料",
+      "description": "業務ソフトの利用料金"
+    },
+    {
+      "key": "maintenance",
+      "label": "保守費",
+      "description": "不具合対応、更新など"
+    },
+    {
+      "key": "operation_outsourcing",
+      "label": "運用管理委託費",
+      "description": "監視、バックアップ、運用支援など"
+    },
+    {
+      "key": "cloud",
+      "label": "クラウド利用料",
+      "description": "サーバー・保存領域などの利用料"
+    },
+    {
+      "key": "network",
+      "label": "通信回線費",
+      "description": "クラウド接続などの回線料金"
+    },
+    {
+      "key": "legal_revision",
+      "label": "制度改正対応費",
+      "description": "法改正に伴う改修費"
+    },
+    {
+      "key": "unsplit",
+      "label": "内訳なし（総額）",
+      "description": "資料に費目別の内訳がない金額"
+    }
+  ],
+  "series": [
+    {
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "label": "情報システム経費（一般会計・総務費の主な事業、支出済額）",
+      "description": "同名項目の年度別支出。対象システムや費目の年度間の同一性は確認できていない。「標準化後の保守費」や「全会計のIT総費用」ではない",
+      "time_series_allowed": true
+    },
+    {
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "label": "基幹情報システム標準化対応事業費（当初予算）",
+      "description": "基幹情報システムの標準仕様への対応と、ガバメントクラウドを利用する環境整備。情報システム経費とは別の系列で、内包関係が未確認のため合算・控除しない",
+      "time_series_allowed": false
+    }
+  ],
+  "municipalities": [
+    {
+      "municipality_code": "102024",
+      "name": "高崎市",
+      "summary": "標準化対応事業の当初予算（2024・2025年度）と、情報システム経費の決算（2021〜2025年度）は確認済み。運用・保守費の年度別内訳は未確認",
+      "notes": [
+        "費目別の内訳（移行・構築費、アプリ利用料、保守費など）が載る詳細予算書は、市の案内ではウェブ掲載ではなく、市民情報センターでの閲覧・購入の対象。未確認の部分は0円ではない",
+        "2024年度→2025年度の標準化対応事業費は271,090千円増（約2.80倍）だが、保守費が2.80倍になったことを示すものではない",
+        "2025年度の情報システム経費には前年度からの繰越明許分68,225,300円（基幹情報システム端末機器等更新業務委託料）が含まれる。他年度の繰越の内訳は未確認",
+        "標準化に対応する補助金収入を特定できていないため、市の実質負担額は算定できない。国庫支出金の総額などを一括で差し引くことはできない",
+        "情報システム経費の増減は、標準化による因果効果として表示しない"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "T-IS-2021",
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "fiscal_year": 2021,
+      "cost_category": "unsplit",
+      "amount_kind": "settlement",
+      "amount_yen": 647312756,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/3797.pdf",
+      "source_page": 37,
+      "source_label": "高崎市監査委員「令和3年度 高崎市一般会計、各特別会計歳入歳出決算及び基金運用状況の審査意見書」",
+      "note": "原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない"
+    },
+    {
+      "id": "T-IS-2022",
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "fiscal_year": 2022,
+      "cost_category": "unsplit",
+      "amount_kind": "settlement",
+      "amount_yen": 626108550,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/3794.pdf",
+      "source_page": 37,
+      "source_label": "高崎市監査委員「令和4年度 高崎市一般会計、各特別会計歳入歳出決算及び基金運用状況の審査意見書」",
+      "note": "原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない"
+    },
+    {
+      "id": "T-IS-2023",
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "fiscal_year": 2023,
+      "cost_category": "unsplit",
+      "amount_kind": "settlement",
+      "amount_yen": 601238201,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/24366.pdf",
+      "source_page": 37,
+      "source_label": "高崎市監査委員「令和5年度 高崎市一般会計、各特別会計歳入歳出決算及び基金運用状況の審査意見書」",
+      "note": "原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない"
+    },
+    {
+      "id": "T-IS-2024",
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "fiscal_year": 2024,
+      "cost_category": "unsplit",
+      "amount_kind": "settlement",
+      "amount_yen": 1076700750,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/33637.pdf",
+      "source_page": 37,
+      "source_label": "高崎市監査委員「令和6年度 高崎市一般会計、各特別会計歳入歳出決算及び基金運用状況の審査意見書」",
+      "note": "原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない"
+    },
+    {
+      "id": "T-IS-2025",
+      "municipality_code": "102024",
+      "series": "information_system_expense",
+      "fiscal_year": 2025,
+      "cost_category": "unsplit",
+      "amount_kind": "settlement",
+      "amount_yen": 981122437,
+      "status": "confirmed",
+      "carryover_included_yen": 68225300,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/44090.pdf",
+      "source_page": 38,
+      "source_label": "高崎市監査委員「令和7年度 高崎市一般会計、各特別会計歳入歳出決算及び基金運用状況の審査意見書」",
+      "note": "原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない"
+    },
+    {
+      "id": "T-SP-2021",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2021,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": null,
+      "status": "unconfirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": null,
+      "source_page": null,
+      "source_label": null,
+      "note": "今回未確認"
+    },
+    {
+      "id": "T-SP-2022",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2022,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": null,
+      "status": "unconfirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": null,
+      "source_page": null,
+      "source_label": null,
+      "note": "今回未確認"
+    },
+    {
+      "id": "T-SP-2023",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2023,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": null,
+      "status": "unconfirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": null,
+      "source_page": null,
+      "source_label": null,
+      "note": "今回未確認"
+    },
+    {
+      "id": "T-SP-2024",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2024,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": 150713000,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/26854.pdf",
+      "source_page": 12,
+      "source_label": "高崎市「令和7年度 当初予算の概要及び主要事業等」（主要事業の予算額、7年度・6年度の比較）",
+      "note": "2025年度資料の前年度（6年度）予算額。150,713千円"
+    },
+    {
+      "id": "T-SP-2025",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2025,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": 421803000,
+      "status": "confirmed",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": "https://www.city.takasaki.gunma.jp/uploaded/attachment/26854.pdf",
+      "source_page": 12,
+      "source_label": "高崎市「令和7年度 当初予算の概要及び主要事業等」（主要事業の予算額、7年度・6年度の比較）",
+      "note": "421,803千円（前年度比 271,090千円増）。事業の説明は「基幹情報システムについて、仕様を統一化させた標準に対応したうえで、国環境（ガバメントクラウド）を利用する環境を整える」"
+    },
+    {
+      "id": "T-SP-2026",
+      "municipality_code": "102024",
+      "series": "standardization_project",
+      "fiscal_year": 2026,
+      "cost_category": "unsplit",
+      "amount_kind": "initial_budget",
+      "amount_yen": null,
+      "status": "not_found",
+      "carryover_included_yen": null,
+      "subsidy_revenue_yen": null,
+      "general_fund_yen": null,
+      "source_url": null,
+      "source_page": null,
+      "source_label": null,
+      "note": "公開の概要資料では該当額を確認できず"
+    }
+  ]
+}

@@ -57,6 +57,8 @@ describe("/api/dataset の検証", () => {
     metadata: read("metadata.json"), comparisons, prefectures: read("prefectures.json"), sources: read("sources.json"),
     gyomu: ["住民基本台帳"], observations: obs, fiscalTotals: fiscalYearTotals(obs), pairedTotals: pairedTotals(obs),
     prefMunicipalities: [{ pref_code: "01", municipalities: 179, tokutei_municipalities: 50, tokutei_systems: 200 }],
+    directionEvidence: read("direction-evidence.json"),
+    finance: (({ categories, series, municipalities, rows }) => ({ categories, series, municipalities: municipalities.map((m: object) => ({ ...m, name: "高崎市", pref_code: "10" })), rows }))(read("municipal-finance.json")),
   };
   it("正しい応答は通る", () => {
     const r = validateApi(base);
@@ -68,5 +70,11 @@ describe("/api/dataset の検証", () => {
     const bad = validateApi({ ...base, observations: [{ ...obs[0], amount_yen: "12" }, { ...obs[1], comparison_id: "C999" }] });
     expect(bad.data).toBeNull();
     expect(bad.issues.map((i) => i.field)).toEqual(expect.arrayContaining(["amount_yen", "comparison_id"]));
+  });
+  it("未確認の年度に金額（0円など）が入っていたらエラーにする", () => {
+    const rows = base.finance.rows.map((r: { id: string }) => (r.id === "T-SP-2021" ? { ...r, amount_yen: 0 } : r));
+    const r = validateApi({ ...base, finance: { ...base.finance, rows } });
+    expect(r.data).toBeNull();
+    expect(r.issues.some((i) => i.recordId === "T-SP-2021")).toBe(true);
   });
 });

@@ -8,11 +8,13 @@ import { Compare } from "./views/Compare";
 import { Prefectures } from "./views/Prefectures";
 import { SourcesView } from "./views/SourcesView";
 import { Years } from "./views/Years";
+import { buildChange } from "./change";
+import { MapPatterns } from "./maps";
 
 const TABS = [
   { id: "overview", label: "全国の概況" },
   { id: "compare", label: "自治体・業務の比較" },
-  { id: "prefectures", label: "都道府県・市区町村の地図" },
+  { id: "prefectures", label: "増減の全国地図" },
   { id: "years", label: "年度別の集計" },
   { id: "sources", label: "出典とデータ" },
 ] as const;
@@ -72,6 +74,8 @@ export default function App() {
     [state],
   );
 
+  const change = useMemo(() => (state.kind === "ready" ? buildChange(state.data) : null), [state]);
+
   const openComparison = (id: string) => {
     if (state.kind !== "ready") return;
     const c = state.data.comparisons.find((x) => x.id === id);
@@ -85,6 +89,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">本文へ</a>
+      <MapPatterns />
       <header className="top">
         <div className="wrap">
           <h1>自治体システム標準化 費用の見える化</h1>
@@ -110,7 +115,7 @@ export default function App() {
               <Compare data={state.data} sources={sources} filters={filters} setFilters={setFilters} selectedId={selectedId} setSelectedId={setSelectedId} />
             )}
             {tab === "prefectures" && (
-              <Prefectures data={state.data} sources={sources} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
+              <Prefectures data={state.data} sources={sources} change={change!} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
             )}
             {tab === "years" && <Years data={state.data} openComparison={openComparison} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}

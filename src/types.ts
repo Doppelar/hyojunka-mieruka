@@ -1,3 +1,4 @@
+import type { DirectionEvidenceRow, FinanceRow } from "./direction";
 // data/*.json の型。値の意味は data/metadata.json と同梱の指示書に従う。
 // null は「未確認・記載なし・比較不能」で、0 とは別物として扱う。
 
@@ -164,7 +165,16 @@ export interface PrefMunicipalitySummary {
   tokutei_systems: number;
 }
 
+export interface FinanceData {
+  categories: { key: string; label: string; description: string }[];
+  series: { municipality_code: string; series: string; label: string; description: string; time_series_allowed: boolean }[];
+  municipalities: { municipality_code: string; name: string; pref_code: string; summary: string; notes: string[] }[];
+  rows: FinanceRow[];
+}
+
 export interface AppData extends Dataset {
+  directionEvidence: DirectionEvidenceRow[];
+  finance: FinanceData;
   gyomu: string[];
   observations: Observation[];
   fiscalTotals: FiscalTotalRow[];

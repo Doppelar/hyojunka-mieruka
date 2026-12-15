@@ -2,6 +2,7 @@
 import type { AppData, Basis } from "../types";
 import { BASIS_LABEL, changePct, fiscalYear, formatChange, formatOku, formatRatio, formatYen, totalRatio } from "../calc";
 import { Direction } from "../components";
+import { FinancePanel } from "./Finance";
 
 const BASIS_ORDER: Basis[] = ["actual", "budget", "estimate", "unknown"];
 
@@ -22,6 +23,7 @@ export function Years({ data, openComparison }: { data: AppData; openComparison:
         <li>実績（決算等）・予算・見込みが混ざっています。棒の色と表で内訳を分けています。</li>
         <li>全国推計・中核市の集計・県や地域の調査は、個別の自治体と重なるため合計に入れていません。横浜市・税の「旧システムを継続した場合」の仮定値も入れていません。</li>
         <li>年度が資料にない値（函館市、浜松市など）は、年度を推測して入れることはしていません。</li>
+        <li>高崎市の「情報システム経費」（決算）と「標準化対応事業費」（当初予算）は、比較レコードとは別の系列のため、この合計には入れていません。下の「自治体の年度別の支出」で別に示します。</li>
       </ul>
 
       <div className="card">
@@ -73,6 +75,12 @@ export function Years({ data, openComparison }: { data: AppData; openComparison:
           </div>
         ))}
       </div>
+
+      {data.finance.municipalities.map((m) => (
+        <div className="card" key={m.municipality_code}>
+          <FinancePanel data={data} code={m.municipality_code} />
+        </div>
+      ))}
 
       <div className="table-wrap">
         <table>

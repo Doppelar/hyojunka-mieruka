@@ -1,0 +1,6 @@
+﻿municipality,municipality_code,fiscal_year,flow,account,budget_category,item_name,amount_yen,value_type,scope,previous_year_change_pct,prior_year_carryover_included_yen,source_url,source_pdf_page,subsidy_revenue_yen,net_municipal_burden_yen
+高崎市,102024,2021,expenditure,一般会計,総務費の主な事業と支出済額,情報システム経費,647312756,actual,原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない,,,https://www.city.takasaki.gunma.jp/uploaded/attachment/3797.pdf,37,,
+高崎市,102024,2022,expenditure,一般会計,総務費の主な事業と支出済額,情報システム経費,626108550,actual,原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない,-3.2757,,https://www.city.takasaki.gunma.jp/uploaded/attachment/3794.pdf,37,,
+高崎市,102024,2023,expenditure,一般会計,総務費の主な事業と支出済額,情報システム経費,601238201,actual,原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない,-3.9722,,https://www.city.takasaki.gunma.jp/uploaded/attachment/24366.pdf,37,,
+高崎市,102024,2024,expenditure,一般会計,総務費の主な事業と支出済額,情報システム経費,1076700750,actual,原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない,79.0806,,https://www.city.takasaki.gunma.jp/uploaded/attachment/33637.pdf,37,,
+高崎市,102024,2025,expenditure,一般会計,総務費の主な事業と支出済額,情報システム経費,981122437,actual,原資料の情報システム経費。標準化対象20業務のみ・運用保守費のみの金額とは確認できていない,-8.877,68225300,https://www.city.takasaki.gunma.jp/uploaded/attachment/44090.pdf,38,,

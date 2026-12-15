@@ -37,6 +37,27 @@ for (const [id, l] of Object.entries(MUNICIPALITY_LINKS)) {
 }
 const obs = observationsFrom(dataset.comparisons);
 
+// 増減の根拠（都道府県データの記載）と、自治体の年度別の財政データ
+const evidence = read("direction-evidence.json") as { id: string; pref_code: string; direction: string; ratio_min: number | null; ratio_max: number | null; text: string; source_ids: string[] }[];
+const sourceIds = new Set(dataset.sources.map((x) => x.id));
+for (const e of evidence) {
+  const pref = dataset.prefectures.find((x) => x.code === e.pref_code);
+  if (!pref) throw new Error(`${e.id} の都道府県 ${e.pref_code} がありません`);
+  if (pref.regional_summary !== e.text) throw new Error(`${e.id} の文章が都道府県データの記載と一致しません`);
+  for (const id of e.source_ids) if (!sourceIds.has(id)) throw new Error(`${e.id} の出典 ${id} がありません`);
+}
+const finance = read("municipal-finance.json") as {
+  categories: { key: string; label: string; description: string }[];
+  series: { municipality_code: string; series: string; label: string; description: string; time_series_allowed: boolean }[];
+  municipalities: { municipality_code: string; summary: string; notes: string[] }[];
+  rows: { id: string; municipality_code: string; status: string; amount_yen: number | null; source_url: string | null }[];
+};
+for (const r of finance.rows) {
+  if ((r.status === "confirmed") !== (r.amount_yen !== null)) throw new Error(`${r.id}: 確認済みの行だけが金額を持てます`);
+  if (r.amount_yen !== null && (!Number.isInteger(r.amount_yen) || r.amount_yen < 0)) throw new Error(`${r.id}: 金額が0以上の整数円ではありません`);
+  if (!munis.some((m) => m.code === r.municipality_code)) throw new Error(`${r.id}: 団体コードがありません`);
+}
+
 const sql = neon(url);
 const schema = fs.readFileSync(path.join(root, "db/schema.sql"), "utf8");
 for (const stmt of schema.split(/;\s*$/m).map((s) => s.trim()).filter((s) => s && !/^(--[^\n]*\n?)*$/.test(s))) {
@@ -45,6 +66,11 @@ for (const stmt of schema.split(/;\s*$/m).map((s) => s.trim()).filter((s) => s &
 
 const j = (v: unknown) => JSON.stringify(v);
 await sql.transaction([
+  sql.query("delete from municipal_finance"),
+  sql.query("delete from finance_municipality_notes"),
+  sql.query("delete from finance_series"),
+  sql.query("delete from finance_categories"),
+  sql.query("delete from direction_evidence"),
   sql.query("delete from cost_observations"),
   sql.query("delete from comparison_municipalities"),
   sql.query("delete from municipalities"),
@@ -87,6 +113,38 @@ await sql.transaction([
        side text, fiscal_year int, amount_yen bigint, basis text)`,
     [j(obs)],
   ),
+  sql.query(
+    `insert into direction_evidence (id, pref_code, direction, ratio_min, ratio_max, text, source_ids)
+     select id, pref_code, direction, ratio_min, ratio_max, text, array(select jsonb_array_elements_text(source_ids))
+     from jsonb_to_recordset($1::jsonb) as t(id text, pref_code text, direction text, ratio_min numeric, ratio_max numeric, text text, source_ids jsonb)`,
+    [j(evidence)],
+  ),
+  sql.query(
+    `insert into finance_categories (key, label, description, sort)
+     select x->>'key', x->>'label', x->>'description', o::int from jsonb_array_elements($1::jsonb) with ordinality as a(x, o)`,
+    [j(finance.categories)],
+  ),
+  sql.query(
+    `insert into finance_series (municipality_code, series, label, description, time_series_allowed)
+     select municipality_code, series, label, description, time_series_allowed
+     from jsonb_to_recordset($1::jsonb) as t(municipality_code text, series text, label text, description text, time_series_allowed boolean)`,
+    [j(finance.series)],
+  ),
+  sql.query(
+    `insert into finance_municipality_notes (municipality_code, summary, notes)
+     select municipality_code, summary, notes from jsonb_to_recordset($1::jsonb) as t(municipality_code text, summary text, notes jsonb)`,
+    [j(finance.municipalities)],
+  ),
+  sql.query(
+    `insert into municipal_finance (id, municipality_code, series, fiscal_year, cost_category, amount_kind, amount_yen, status,
+       carryover_included_yen, subsidy_revenue_yen, general_fund_yen, source_url, source_page, source_label, note)
+     select id, municipality_code, series, fiscal_year, cost_category, amount_kind, amount_yen, status,
+       carryover_included_yen, subsidy_revenue_yen, general_fund_yen, source_url, source_page, source_label, note
+     from jsonb_to_recordset($1::jsonb) as t(id text, municipality_code text, series text, fiscal_year int, cost_category text,
+       amount_kind text, amount_yen bigint, status text, carryover_included_yen bigint, subsidy_revenue_yen bigint,
+       general_fund_yen bigint, source_url text, source_page int, source_label text, note text)`,
+    [j(finance.rows)],
+  ),
 ]);
 
 // DBのビューとアプリの計算を突き合わせる
@@ -97,7 +155,7 @@ const dbPair = (await sql.query("select before_fiscal_year, after_fiscal_year, b
 const appPair = pairedTotals(obs);
 const pairOk = dbPair.length === appPair.length && appPair.every((t, i) => Number(dbPair[i].before_yen) === t.before_yen && Number(dbPair[i].after_yen) === t.after_yen);
 const counts = await sql.query(
-  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o",
+  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f",
 );
 console.log("件数", counts[0]);
 console.log("年度別合計", dbFy.map((t) => `${t.fiscal_year}年度 ${Number(t.total_yen).toLocaleString()}円（${t.count}件）`).join(" / "));

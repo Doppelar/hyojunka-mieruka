@@ -3,19 +3,26 @@ import { useMemo, useState } from "react";
 import type { AppData, MunicipalityRow, Prefecture } from "../types";
 import { BASIS_LABEL, changePct, fiscalYear, formatChange, formatOku, formatRatio, totalRatio } from "../calc";
 import { isCounterfactual } from "../filter";
-import { MAP_CREDIT, MuniMap, TOKUTEI_COUNT_STEPS, tokuteiCount, useJson, type MuniLayer, type PrefGeo } from "../maps";
+import type { ChangeData } from "../change";
+import type { SourceMap } from "../components";
+import { FinancePanel } from "./Finance";
+import { ChangeLegend, EvidenceList } from "./ChangeParts";
+import { changeLabel, MAP_CREDIT, MuniMap, TOKUTEI_COUNT_STEPS, tokuteiCount, useJson, type MuniLayer, type PrefGeo } from "../maps";
 
 export function Municipalities({
-  pref, data, openComparison,
+  pref, data, change, sources, openComparison, selected, setSelected,
 }: {
   pref: Prefecture;
   data: AppData;
+  change: ChangeData;
+  sources: SourceMap;
   openComparison: (id: string) => void;
+  selected: string | null;
+  setSelected: (code: string | null) => void;
 }) {
   const geo = useJson<PrefGeo>(`${import.meta.env.BASE_URL}geo/pref/${pref.code}.json`);
   const api = useJson<{ municipalities: MunicipalityRow[] }>(`/api/municipalities?pref=${pref.code}`);
-  const [layer, setLayer] = useState<MuniLayer>("records");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [layer, setLayer] = useState<MuniLayer>("change");
 
   const rows = api.kind === "ready" ? api.value.municipalities : [];
   const info = useMemo(
@@ -25,6 +32,7 @@ export function Municipalities({
   const sel = rows.find((m) => m.code === selected) ?? null;
   const withRecords = rows.filter((m) => m.comparison_ids.length > 0);
   const withTokutei = rows.filter((m) => tokuteiCount(m.tokutei_flags) > 0);
+  const withChange = rows.filter((m) => change.byMunicipality.has(m.code));
 
   return (
     <section className="card muni-section" id="muni-section" aria-labelledby="h-muni">
@@ -36,17 +44,18 @@ export function Municipalities({
       {geo.kind === "ready" && api.kind === "ready" && (
         <>
           <p className="small">
-            市区町村 {rows.length}団体のうち、費用の比較レコードがあるのは <b>{withRecords.length}団体</b>、
+            市区町村 {rows.length}団体のうち、費用の増減が分かるのは <b>{withChange.length}団体</b>（比較レコード {withRecords.length}団体）、
             特定移行支援システムがあるのは <b>{withTokutei.length}団体</b>です。
             比較レコードがない市区町村は「今回比較値未確認」で、費用が0円・増えていないという意味ではありません。
             地域の調査（複数の市町村をまとめたもの）は、対象の市町村名が資料にないため個々の市町村には割り当てていません。
           </p>
           <fieldset className="layer">
             <legend>地図の色</legend>
+            <label><input type="radio" name="muni-layer" checked={layer === "change"} onChange={() => setLayer("change")} />費用の増減</label>
             <label><input type="radio" name="muni-layer" checked={layer === "records"} onChange={() => setLayer("records")} />費用の比較レコード</label>
             <label><input type="radio" name="muni-layer" checked={layer === "tokutei"} onChange={() => setLayer("tokutei")} />特定移行支援システムの業務数（費用ではない）</label>
           </fieldset>
-          <div className="legend" aria-label="凡例">
+          {layer === "change" ? <ChangeLegend /> : <div className="legend" aria-label="凡例">
             {layer === "records" ? (
               <>
                 <span><i className="sw rec-yes" aria-hidden="true" />費用の比較レコードあり</span>
@@ -55,10 +64,10 @@ export function Municipalities({
             ) : (
               TOKUTEI_COUNT_STEPS.map((s) => <span key={s.cls}><i className={`sw ${s.cls}`} aria-hidden="true" />{s.label}</span>)
             )}
-          </div>
+          </div>}
           <div className="split">
             <div>
-              <MuniMap geo={geo.value} layer={layer} info={info} selected={selected} onSelect={(c) => setSelected(c === selected ? null : c)} />
+              <MuniMap geo={geo.value} layer={layer} info={info} change={change.byMunicipality} selected={selected} onSelect={(c) => setSelected(c === selected ? null : c)} />
               {geo.value.offMap.length > 0 && (
                 <p className="small">地図の外（島しょ部）：{geo.value.offMap.map((c) => (
                   <button key={c} type="button" className="link offmap" onClick={() => setSelected(c)} aria-pressed={selected === c}>{info.get(c)?.name ?? c}</button>
@@ -67,7 +76,7 @@ export function Municipalities({
               <p className="credit">{MAP_CREDIT}</p>
             </div>
             <aside className="detail-col muni-detail" aria-live="polite">
-              {sel ? <MuniDetail m={sel} data={data} openComparison={openComparison} onClose={() => setSelected(null)} /> : <p className="muted">地図か下の表で市区町村を選ぶと、ここに内容が出ます。</p>}
+              {sel ? <MuniDetail m={sel} data={data} change={change} sources={sources} openComparison={openComparison} onClose={() => setSelected(null)} /> : <p className="muted">地図か下の表で市区町村を選ぶと、ここに内容が出ます。</p>}
             </aside>
           </div>
           <details className="notes">
@@ -75,13 +84,14 @@ export function Municipalities({
             <div className="table-wrap">
               <table>
                 <caption>{pref.name}の市区町村（団体コード順）</caption>
-                <thead><tr><th scope="col">団体コード</th><th scope="col">名前</th><th scope="col">区分</th><th scope="col">費用の比較レコード</th><th scope="col">特定移行支援の業務数</th></tr></thead>
+                <thead><tr><th scope="col">団体コード</th><th scope="col">名前</th><th scope="col">区分</th><th scope="col">費用の増減</th><th scope="col">費用の比較レコード</th><th scope="col">特定移行支援の業務数</th></tr></thead>
                 <tbody>
                   {rows.map((m) => (
                     <tr key={m.code}>
                       <td>{m.code}</td>
                       <th scope="row"><button type="button" className="link" onClick={() => { setSelected(m.code); document.getElementById("muni-section")?.scrollIntoView({ behavior: "smooth" }); }}>{m.name}</button></th>
                       <td>{m.kind}</td>
+                      <td>{changeLabel(change.byMunicipality.get(m.code))}</td>
                       <td>{m.comparison_ids.length ? m.comparison_ids.join("、") : "今回比較値未確認"}</td>
                       <td>{tokuteiCount(m.tokutei_flags)}</td>
                     </tr>
@@ -96,7 +106,9 @@ export function Municipalities({
   );
 }
 
-function MuniDetail({ m, data, openComparison, onClose }: { m: MunicipalityRow; data: AppData; openComparison: (id: string) => void; onClose: () => void }) {
+function MuniDetail({ m, data, change, sources, openComparison, onClose }: { m: MunicipalityRow; data: AppData; change: ChangeData; sources: SourceMap; openComparison: (id: string) => void; onClose: () => void }) {
+  const st = change.byMunicipality.get(m.code);
+  const fin = data.finance.municipalities.find((x) => x.municipality_code === m.code);
   const comps = m.comparison_ids.map((id) => data.comparisons.find((c) => c.id === id)).filter((c) => !!c);
   const obs = data.observations.filter((o) => o.municipality_code === m.code);
   const gyomu = data.gyomu.filter((_, i) => m.tokutei_flags[i] === "1");
@@ -107,6 +119,10 @@ function MuniDetail({ m, data, openComparison, onClose }: { m: MunicipalityRow; 
         <button type="button" className="ghost" onClick={onClose}>閉じる</button>
       </header>
       <p className="muted">{m.code}・{m.kind}</p>
+      <p><span className={`badge chg-badge chg-${st?.cls ?? "none"}`}>{changeLabel(st)}</span></p>
+      <h5>増減の根拠</h5>
+      <EvidenceList list={st?.evidence ?? []} openComparison={openComparison} />
+      {fin && <FinancePanel data={data} code={m.code} compact sources={sources} />}
       <h5>運用関連費用の比較</h5>
       {comps.length === 0 ? (
         <p>今回比較値未確認（費用が0円・増えていないという意味ではありません）</p>

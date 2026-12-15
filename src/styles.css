@@ -211,3 +211,67 @@ button.link.offmap, button.link.inline { margin: 0 8px 0 0; padding: 2px 0; }
 .basis-unknown { background: #8a6cd6; }
 .map .area.cov-not_confirmed { fill: #d3d8e0; }
 .map .area.seq0, .map .area.rec-no { fill: #dde1e8; }
+
+/* 増減の色（増加＝橙の濃淡、減少＝青緑、混在＝しま、倍率なしの増加＝斜線、未確認＝灰） */
+.chg-inc3 { --c: #a94f0c; --t: #fff; }
+.chg-inc2 { --c: #e07b2a; --t: #2b1400; }
+.chg-inc1 { --c: #f6c79a; --t: #2b1400; }
+.chg-incq { --c: url(#pat-incq); --t: #2b1400; }
+.chg-mixed { --c: url(#pat-mixed); --t: #fff; }
+.chg-dec { --c: #1f8a87; --t: #fff; }
+.chg-none { --c: #dfe2e7; --t: #3d4552; }
+.sw.chg-incq { background: repeating-linear-gradient(45deg, #e8893a 0 3px, #fbe3cc 3px 6px); }
+.sw.chg-mixed { background: repeating-linear-gradient(45deg, #e8893a 0 4px, #1f8a87 4px 8px); }
+.sw[class*="chg-"]:not(.chg-incq):not(.chg-mixed) { background: var(--c); }
+.sw.chg-none { border: 1px solid #b8bec8; }
+.map .area[class*="chg-"] { fill: var(--c); }
+.map .area.chg-none { fill: #dde1e8; }
+.map .area.bg { cursor: default; stroke-width: .2; }
+.map .area.bg:hover { opacity: 1; }
+.map.muni-all .area:not(.bg) { stroke: #14213d; stroke-width: .6; }
+.map .known-outline { fill: none; stroke: #14213d; stroke-width: .8; pointer-events: none; }
+.pref.chg-card { background: var(--c); color: var(--t); }
+.pref.chg-incq { background: repeating-linear-gradient(45deg, #f3b98a 0 4px, #fdf0e3 4px 9px); }
+.pref.chg-mixed { background: repeating-linear-gradient(45deg, #e8893a 0 6px, #1f8a87 6px 12px); color: #fff; text-shadow: 0 0 3px #000; }
+.pref.chg-none { border: 2px dashed #c9ced6; }
+.badge.chg-badge { background: var(--c); color: var(--t); }
+.badge.chg-incq { background: repeating-linear-gradient(45deg, #f3b98a 0 4px, #fdf0e3 4px 9px); }
+.badge.chg-mixed { background: #6b4f8a; color: #fff; }
+.layer-row { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+h4.mini { font-size: .95rem; margin: 12px 0 6px; }
+.evidence li { margin-bottom: 6px; }
+.dirtag { font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.dirtag.increase { color: var(--up); }
+.dirtag.decrease { color: var(--down); }
+.dirtag.mixed { color: #6b4f8a; }
+
+/* 自治体の年度別 */
+.finance h3 { margin-top: 0; }
+.small-lead { font-size: .92rem; }
+.fin-series { margin-bottom: 12px; }
+.cols { display: flex; align-items: flex-end; gap: 10px; padding: 4px 4px 0; border-bottom: 0; overflow-x: auto; }
+.col { flex: 1 1 0; min-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; }
+.col-val { font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.col-bar { width: 70%; max-width: 56px; border-radius: 4px 4px 0 0; position: relative; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; }
+.col-bar.information_system_expense { background: #2a6fc9; }
+.col-bar.standardization_project { background: #0f9d8a; }
+.col-carry { width: 100%; background: repeating-linear-gradient(45deg, rgba(255,255,255,.75) 0 3px, transparent 3px 6px); }
+.col-na { font-size: .72rem; color: var(--ink-2); text-align: center; border: 1px dashed #b8bec8; border-radius: 4px; padding: 6px 2px; width: 90%; background: #f3f5f9; }
+.col-x { font-size: .8rem; border-top: 1px solid var(--ink-2); width: 100%; text-align: center; padding-top: 2px; }
+.col-chg { font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.col-chg.up { color: var(--up); }
+.col-chg.down { color: var(--down); }
+td.na { color: var(--ink-2); background: #f7f8fa; }
+.finance.compact .cols { gap: 4px; }
+.finance.compact .col { min-width: 46px; }
+.muni-marker { cursor: pointer; }
+.muni-marker circle { fill: var(--c); stroke: #14213d; stroke-width: 1.5; }
+.muni-marker text { font-size: 12px; font-weight: 700; fill: #14213d; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.muni-marker .leader { stroke: #14213d; stroke-width: 1; }
+@media (max-width: 600px) {
+  .cols { gap: 3px; }
+  .col, .finance.compact .col { min-width: 0; }
+  .col-val, .col-chg { font-size: .66rem; }
+  .col-x { font-size: .7rem; }
+  .col-bar { width: 80%; }
+}

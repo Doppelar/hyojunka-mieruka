@@ -212,6 +212,28 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
     if (!isObj(t) || typeof t.pref_code !== "string" || !isNum(t.municipalities) || !isNum(t.tokutei_municipalities) || !isNum(t.tokutei_systems))
       c.fail(null, "prefMunicipalities", "市区町村の集計の行の形が不正です");
   }
+  const prefSet = new Set(dataset?.prefectures.map((x) => x.code) ?? []);
+  for (const e of arr("directionEvidence")) {
+    if (!isObj(e) || typeof e.id !== "string" || typeof e.pref_code !== "string" || !prefSet.has(e.pref_code) || !["increase", "decrease", "flat"].includes(String(e.direction)) || typeof e.text !== "string" || !isStrArr(e.source_ids))
+      c.fail(isObj(e) && typeof e.id === "string" ? e.id : null, "directionEvidence", "増減の根拠の行の形が不正です");
+  }
+  const fin = body.finance;
+  if (!isObj(fin) || !Array.isArray(fin.rows) || !Array.isArray(fin.categories) || !Array.isArray(fin.series) || !Array.isArray(fin.municipalities)) {
+    c.fail(null, "finance", "財政データの形が不正です");
+  } else {
+    const cats = new Set((fin.categories as unknown[]).map((x) => (isObj(x) ? x.key : null)));
+    for (const r of fin.rows as unknown[]) {
+      const id = isObj(r) && typeof r.id === "string" ? r.id : null;
+      if (!isObj(r) || !id) { c.fail(null, "finance.rows", "行の形が不正です"); continue; }
+      if (!isNum(r.fiscal_year)) c.fail(id, "fiscal_year", "年度が数値ではありません");
+      if (!cats.has(r.cost_category)) c.fail(id, "cost_category", "費目が一覧にありません");
+      if (!["initial_budget", "revised_budget", "settlement"].includes(String(r.amount_kind))) c.fail(id, "amount_kind", "金額の区分が不正です");
+      if (!["confirmed", "unconfirmed", "not_found"].includes(String(r.status))) c.fail(id, "status", "確認状況が不正です");
+      const hasAmount = r.amount_yen !== null;
+      if (hasAmount && (!isNum(r.amount_yen) || !Number.isInteger(r.amount_yen) || r.amount_yen < 0)) c.fail(id, "amount_yen", "金額が0以上の整数円ではありません");
+      if ((r.status === "confirmed") !== hasAmount) c.fail(id, "amount_yen", "確認済みの行だけが金額を持てます（未確認を0にしない）");
+    }
+  }
   const all = [...issues, ...c.issues];
   if (!dataset || all.length) return { data: null, issues: all };
   return { data: { ...dataset, ...(body as unknown as Omit<AppData, keyof Dataset>) }, issues: [] };
