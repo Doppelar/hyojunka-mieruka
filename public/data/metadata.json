@@ -1,0 +1,12 @@
+{
+  "dataset_version": "1.0.0",
+  "data_as_of": "2026-12-16",
+  "created_from": "既存調査CSV2点の構造化。今回、新規の全国悉皆調査や出典再検証は実施していない",
+  "coverage": "47都道府県の確認状況、20件の比較レコード。全国全市区町村の実績データではない",
+  "null_semantics": "未確認・記載なし・比較不能。ゼロに置換しない",
+  "not_for_causal_estimation": true,
+  "amounts": "元CSVの億円表記を整数円に変換。概数の精度が上がったことを意味しない",
+  "rounding_note": "中核市合計差は計算203.88億円、資料記載203.87億円。双方保持",
+  "source_dates": "不明な公表日や年度は推測せずnull。accessed_onとpublication_dateは別",
+  "geography_note": "都道府県コード01〜47。市町村コードは未付与。全国地図の境界データは同梱していない"
+}

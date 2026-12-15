@@ -1,0 +1,836 @@
+[
+  {
+    "code": "01",
+    "name": "北海道",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別数値・本文確認",
+    "regional_summary": "道全体の費用集計は未確認",
+    "municipal_summary": "函館市6.3→14.4億円見込み。岩内町2026年度9,546.6万円・2024年度比5.51倍試算",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S003",
+      "S004"
+    ],
+    "comparison_ids": [
+      "C003",
+      "C004"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "北海道 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "02",
+    "name": "青森県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "青森県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "03",
+    "name": "岩手県",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "地域の範囲値・本文確認",
+    "regional_summary": "一部自治体への訪問聴取：おおむね1.1〜約3倍見込み。県全体の平均ではない",
+    "municipal_summary": "県課長答弁で確認。人口規模別の議員例示を盛岡市の確定額とは扱わない",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S017"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "岩手県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "04",
+    "name": "宮城県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "宮城県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "05",
+    "name": "秋田県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "秋田県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "06",
+    "name": "山形県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "山形県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "07",
+    "name": "福島県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "福島県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "08",
+    "name": "茨城県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "茨城県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "09",
+    "name": "栃木県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "栃木県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "10",
+    "name": "群馬県",
+    "coverage_status": "qualitative_or_other_cost",
+    "verification_label": "共同化・参考報告の本文確認",
+    "regional_summary": "県全体の運用費前後比較は未確認",
+    "municipal_summary": "前橋・高崎・伊勢崎3市の共同利用RFI。前橋市議団が移行・運用混在の約3.8億円を報告、保守費総額とは扱わない",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S018",
+      "S019",
+      "S020"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "群馬県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "11",
+    "name": "埼玉県",
+    "coverage_status": "qualitative_or_other_cost",
+    "verification_label": "増加方向・本文確認",
+    "regional_summary": "2024年12月県答弁：県および県内全市町村で現行より運用費が高くなる見込み",
+    "municipal_summary": "県平均倍率・県総額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S021"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "埼玉県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "12",
+    "name": "千葉県",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "地域数値・本文確認",
+    "regional_summary": "2025年2月県調査：全団体平均2倍、自治体クラウドからの移行団体で最大3.5倍見込み",
+    "municipal_summary": "県内各団体の個票は今回未取得",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": 2.0,
+    "prefecture_average_ratio_note": "2025年2月県調査の公表平均。最新決算平均ではない",
+    "source_ids": [
+      "S014"
+    ],
+    "comparison_ids": [
+      "C017"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "千葉県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "13",
+    "name": "東京都",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "地域数値・本文確認",
+    "regional_summary": "2025年5月最大割引仮定1.6倍。2026年10月発言では約2倍、先行共同利用団体約2.3倍。条件が異なり単純な時系列増加とはしない",
+    "municipal_summary": "三鷹市長発言：年約2億円増見込み。旧調査の減少1団体は匿名",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S012",
+      "S013"
+    ],
+    "comparison_ids": [
+      "C014",
+      "C015",
+      "C016"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "東京都 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "14",
+    "name": "神奈川県",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別業務数値・本文確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "横浜市は住民情報・税で減少、戸籍で増加の予算比較を公表。業務限定で市全体の比率ではない",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S011"
+    ],
+    "comparison_ids": [
+      "C011",
+      "C012",
+      "C013"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "神奈川県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "15",
+    "name": "新潟県",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "地域数値・本文確認",
+    "regional_summary": "県資料：県内すべての市町村で増加見込み、一部約2.7倍。県平均ではない",
+    "municipal_summary": "匿名事例のため市町村名への割当て不可",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S022"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "新潟県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "16",
+    "name": "富山県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "富山県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "17",
+    "name": "石川県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "石川県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "18",
+    "name": "福井県",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別数値・本文確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "越前市約1.4→2.3億円、約1.6倍見込み。大野市約2.2倍試算",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S008",
+      "S009"
+    ],
+    "comparison_ids": [
+      "C008",
+      "C009"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "福井県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "19",
+    "name": "山梨県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "山梨県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "20",
+    "name": "長野県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "長野県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "21",
+    "name": "岐阜県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "岐阜県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "22",
+    "name": "静岡県",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別数値・本文確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "浜松市年9.1→21.1億円試算。移行経費52億3,697万円の実績と区別",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S005"
+    ],
+    "comparison_ids": [
+      "C005"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "静岡県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "23",
+    "name": "愛知県",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "地域・個別数値の本文確認",
+    "regional_summary": "西尾張9市：全市で増加、1.3〜2.7倍見込み。愛知県全体ではない",
+    "municipal_summary": "一宮市約3.2→7.5億円試算",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S007"
+    ],
+    "comparison_ids": [
+      "C007",
+      "C018"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "愛知県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "24",
+    "name": "三重県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "三重県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "25",
+    "name": "滋賀県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "滋賀県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "26",
+    "name": "京都府",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別業務数値・本文確認",
+    "regional_summary": "府全体の比較値は未確認",
+    "municipal_summary": "京都市は移行済5業務で2023年度約1.8→2026年度約3.4億円見込み",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S010"
+    ],
+    "comparison_ids": [
+      "C010"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "京都府 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "27",
+    "name": "大阪府",
+    "coverage_status": "qualitative_or_other_cost",
+    "verification_label": "増加方向・本文確認",
+    "regional_summary": "府要望書で移行・運用経費の増大を確認。府全体の総額・平均は未確認",
+    "municipal_summary": "国会に2〜3倍、一部5倍との議員発言あり。自治体名・個票未取得のため比較表の確定値に不採用",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S023"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "大阪府 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "28",
+    "name": "兵庫県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "兵庫県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "29",
+    "name": "奈良県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "奈良県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "30",
+    "name": "和歌山県",
+    "coverage_status": "qualitative_or_other_cost",
+    "verification_label": "方式比較の本文確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "和歌山市は戸籍・附票で独自クラウドを選択し比較資料を公表。移行前後の費用比較ではない",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S024"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "和歌山県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "31",
+    "name": "鳥取県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "鳥取県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "32",
+    "name": "島根県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "島根県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "33",
+    "name": "岡山県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "岡山県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "34",
+    "name": "広島県",
+    "coverage_status": "regional_quantitative",
+    "verification_label": "国会発言・原票未確認",
+    "regional_summary": "国会の議員発言：県内9町で約2.95倍。町村会原票未取得、県全体ではない",
+    "municipal_summary": "広島市の市税保守費約6倍という監査指摘は移行前後の同条件比較でないため主比較から除外",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S016"
+    ],
+    "comparison_ids": [
+      "C020"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "広島県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "35",
+    "name": "山口県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "山口県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "36",
+    "name": "徳島県",
+    "coverage_status": "joint_regional_survey",
+    "verification_label": "広域合同数値・本文確認",
+    "regional_summary": "四国4県町村会の合同調査：平均2.53倍、最大4.97倍見込み。各県単独値ではない",
+    "municipal_summary": "回答町村数・各県の内訳は参照ページに記載なし",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S015"
+    ],
+    "comparison_ids": [
+      "C019"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "徳島県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "37",
+    "name": "香川県",
+    "coverage_status": "joint_regional_survey",
+    "verification_label": "広域合同数値・本文確認",
+    "regional_summary": "四国4県町村会の合同調査：平均2.53倍、最大4.97倍見込み。各県単独値ではない",
+    "municipal_summary": "回答町村数・各県の内訳は参照ページに記載なし",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S015"
+    ],
+    "comparison_ids": [
+      "C019"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "香川県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "38",
+    "name": "愛媛県",
+    "coverage_status": "joint_regional_survey",
+    "verification_label": "広域合同数値・本文確認",
+    "regional_summary": "四国4県町村会の合同調査：平均2.53倍、最大4.97倍見込み。各県単独値ではない",
+    "municipal_summary": "回答町村数・各県の内訳は参照ページに記載なし",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S015"
+    ],
+    "comparison_ids": [
+      "C019"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "愛媛県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "39",
+    "name": "高知県",
+    "coverage_status": "joint_regional_survey",
+    "verification_label": "広域合同数値・本文確認",
+    "regional_summary": "四国4県町村会の合同調査：平均2.53倍、最大4.97倍見込み。各県単独値ではない",
+    "municipal_summary": "回答町村数・各県の内訳は参照ページに記載なし",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S015"
+    ],
+    "comparison_ids": [
+      "C019"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "高知県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "40",
+    "name": "福岡県",
+    "coverage_status": "qualitative_or_other_cost",
+    "verification_label": "移行費予算・答弁確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "福岡市2023〜2025年度移行費予算合計41億2,500万円余。運用費の前後比較ではない",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S025"
+    ],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "福岡県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "41",
+    "name": "佐賀県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "佐賀県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "42",
+    "name": "長崎県",
+    "coverage_status": "municipal_quantitative",
+    "verification_label": "個別数値・本文確認",
+    "regional_summary": "県全体の比較値は未確認",
+    "municipal_summary": "長崎市2023年度決算3億410.3万円→2026年度予算8億6,150万円、2.83倍",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [
+      "S006"
+    ],
+    "comparison_ids": [
+      "C006"
+    ],
+    "searched_on": "2026-12-16",
+    "search_query": "長崎県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "43",
+    "name": "熊本県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "熊本県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "44",
+    "name": "大分県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "大分県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "45",
+    "name": "宮崎県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "宮崎県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "46",
+    "name": "鹿児島県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "鹿児島県 システム 標準化 運用経費 増加 倍 費用"
+  },
+  {
+    "code": "47",
+    "name": "沖縄県",
+    "coverage_status": "not_confirmed",
+    "verification_label": "未確認",
+    "regional_summary": "今回、県全体の比較値は未確認",
+    "municipal_summary": "今回、比較可能な個別金額は未確認",
+    "prefecture_total_before_yen": null,
+    "prefecture_total_after_yen": null,
+    "prefecture_average_ratio": null,
+    "prefecture_average_ratio_note": null,
+    "source_ids": [],
+    "comparison_ids": [],
+    "searched_on": "2026-12-16",
+    "search_query": "沖縄県 システム 標準化 運用経費 増加 倍 費用"
+  }
+]
