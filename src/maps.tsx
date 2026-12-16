@@ -280,3 +280,17 @@ export function placeLabels<T extends { code: string; cx: number; cy: number }>(
   }
   return placed;
 }
+
+/** 中央ぞろえの市町村名が重ならないよう、近いものは上下にずらす（線で元の位置につなぐ） */
+export function centeredLabels<T extends { cx: number; cy: number; name: string }>(items: T[], W = 11): (T & { ly: number })[] {
+  const H = W + 2;
+  const placed: (T & { ly: number })[] = [];
+  const hits = (x: number, y: number, w: number) => placed.some((q) => Math.abs(q.ly - y) < H && Math.abs(q.cx - x) < (w + q.name.length * W) / 2 + 2);
+  for (const m of [...items].sort((a, b) => a.cy - b.cy || a.cx - b.cx)) {
+    const w = m.name.length * W;
+    const ly = [0, H, -H, 2 * H, -2 * H, 3 * H, -3 * H].map((d) => m.cy + d).find((y) => !hits(m.cx, y, w)) ?? m.cy;
+    placed.push({ ...m, ly });
+  }
+  return placed;
+}
+

@@ -48,7 +48,7 @@ vercel dev                           # 画面とAPIをまとめて起動（http:
 2. `npm test` と `node --env-file=.env.local tools/seed.ts`
 3. main に push すると Vercel が本番に反映
 
-地図の作り直し：smartnews-smri/japan-topography の `topojson/s0010/N03-21_NN_210101.json`（47件）と `topojson/s0001/prefectures.json` を1つのフォルダ（後者は `s0001/` の下）に置き、`node tools/build-geo.mjs <フォルダ>`。
+地図の作り直し：smartnews-smri/japan-topography の `topojson/s0010/N03-21_NN_210101.json`（47件）と `topojson/s0001/prefectures.json` を1つのフォルダ（後者は `s0001/` の下）に置き、`node tools/build-geo.mjs <フォルダ>`。関東の市町村地図は同じフォルダで `node tools/build-kanto.mjs <フォルダ>`（`public/geo/kanto.json` を出力）。
 
 ## 指示書から変えた点（依頼による）
 
@@ -76,6 +76,14 @@ vercel dev                           # 画面とAPIをまとめて起動（http:
 - 金額は `status = confirmed` の行だけが持てる（DBの制約）。未確認・公開資料で確認できずは null で、0 にしない
 - 高崎市の元データ（CSV・JSON・読み方）は `data/takasaki/`。決算値は審査意見書、標準化対応事業費は「令和7年度 当初予算の概要及び主要事業等」p.12 で確認
 - 情報システム経費と標準化対応事業費は別系列で、合算・控除しない。年度別の集計（比較レコードの合計）にも入れない
+
+## 関東：市町村の増減
+
+2つの年度（A→B）を選ぶと、関東の市町村ごとに標準化関連の経費が増えたか減ったかを地図と一覧で表示する。
+
+- 同じ市町村・同じ項目名・同じ基準（決算どうし、決算がなければ予算どうし）で、両年度とも値がある項目だけを比べる
+- 内数や基金積立など合計に入れないものは除く（下の「計算のきまり」と同じ）
+- 灰色は「比べられる数字がまだない」で、0円ではない。東京都・神奈川県は調査データがまだない
 
 ## 県別・市町村の調査（県と年度を選ぶ地図）
 

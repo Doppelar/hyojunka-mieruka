@@ -274,3 +274,43 @@ export function formatManYen(yen: number): string {
   const parts = [oku ? `${oku}億` : "", man ? `${man.toLocaleString()}万` : "", rest ? rest.toLocaleString() : ""].join("");
   return `${sign}${parts || "0"}円`;
 }
+
+// ---- 市町村ごとの2年度の比較（関東のページ） ----
+// 両方の年度にある同じ項目（親の行・同じ区分）の額を足して比べる。決算どうしで比べられればそれを使い、なければ予算どうし。
+export interface MuniChange {
+  code: string;
+  group: TotalGroup;
+  pairs: YoyPair[];
+  from: number;
+  to: number;
+  ratio: number;
+  cls: ChangeClass;
+}
+
+export const changeClassOf = (ratio: number): ChangeClass =>
+  ratio >= 2 ? "inc3" : ratio >= 1.5 ? "inc2" : ratio > 1 ? "inc1" : ratio < 1 ? "dec" : "none";
+
+export function muniChanges(records: SurveyRecord[], a: number, b: number): Map<string, MuniChange> {
+  const { pairs } = pairsBetween(records, a, b);
+  const usable = pairs.filter((p) => p.topLevel && countable(p.prev) && countable(p.cur));
+  const out = new Map<string, MuniChange>();
+  for (const code of new Set(usable.map((p) => p.code))) {
+    const mine = usable.filter((p) => p.code === code);
+    const group: TotalGroup = mine.some((p) => groupOf(p.basis) === "settlement") ? "settlement" : "budget";
+    const ps = mine.filter((p) => groupOf(p.basis) === group);
+    const from = ps.reduce((s, p) => s + countedAmount(p.prev, records), 0);
+    const to = ps.reduce((s, p) => s + countedAmount(p.cur, records), 0);
+    if (from <= 0) continue;
+    out.set(code, { code, group, pairs: ps, from, to, ratio: to / from, cls: changeClassOf(to / from) });
+  }
+  return out;
+}
+
+export const KANTO_LEGEND: { cls: ChangeClass | "nodata" | "nosurvey"; label: string }[] = [
+  { cls: "inc3", label: "2倍以上に増えた" },
+  { cls: "inc2", label: "1.5〜2倍に増えた" },
+  { cls: "inc1", label: "増えた（1.5倍未満）" },
+  { cls: "dec", label: "減った" },
+  { cls: "nodata", label: "比べられる数字がまだない" },
+  { cls: "nosurvey", label: "調査データなし（東京都・神奈川県）" },
+];

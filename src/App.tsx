@@ -9,11 +9,13 @@ import { Prefectures } from "./views/Prefectures";
 import { SourcesView } from "./views/SourcesView";
 import { Years } from "./views/Years";
 import { Survey } from "./views/Survey";
+import { Kanto } from "./views/Kanto";
 import { buildChange } from "./change";
 import { MapPatterns } from "./maps";
 
 const TABS = [
   { id: "overview", label: "全国の概況" },
+  { id: "kanto", label: "関東：市町村の増減" },
   { id: "compare", label: "自治体・業務の比較" },
   { id: "prefectures", label: "増減の全国地図" },
   { id: "years", label: "年度別の集計" },
@@ -127,6 +129,7 @@ export default function App() {
               <Prefectures data={state.data} sources={sources} change={change!} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
             )}
             {tab === "years" && <Years data={state.data} openComparison={openComparison} year={year} setYear={setYear} openSurvey={(p) => { setSurveyPref(p); go("survey"); }} />}
+            {tab === "kanto" && <Kanto data={state.data} openSurvey={(p) => { setSurveyPref(p); go("survey"); }} />}
             {tab === "survey" && <Survey data={state.data} pref={surveyPref} setPref={setSurveyPref} year={year} setYear={setYear} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}
           </>

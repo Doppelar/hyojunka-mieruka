@@ -309,3 +309,27 @@ fieldset.year-pick label.on .muted { color: #d9deea; }
 .nt-cmp { border: 1px solid #e3e7ee; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
 h3.nt-cmp-h { margin-top: 24px; }
 @media (max-width: 600px) { .nt-bar { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 関東：市町村の増減 */
+.kt-pick { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin: 6px 0 12px; font-weight: 700; }
+.kt-pick label { display: flex; flex-direction: column; gap: 4px; }
+.kt-pick select { font: inherit; font-size: 1.15rem; padding: 8px 12px; min-height: 48px; border-radius: 8px; border: 2px solid #14213d; background: #fff; }
+.kt-arrow { font-size: 1.6rem; padding-bottom: 6px; }
+.kt-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.kt-chip { padding: 6px 14px; border-radius: 999px; font-size: 1rem; background: #eef1f6; }
+.kt-chip b { font-size: 1.3rem; }
+.kt-chip.up { background: #fbe3cc; color: #6b2f05; }
+.kt-chip.down { background: #d3efed; color: #0f4f4d; }
+.map.kanto .area.kt-nodata { fill: #dde1e8; }
+.map.kanto .area.kt-nosurvey { fill: #f3f4f6; }
+.sw.kt-nodata { background: #dde1e8; border: 1px solid #b8bec8; }
+.sw.kt-nosurvey { background: #f3f4f6; border: 1px solid #c9ced6; }
+.map.kanto .area { stroke-width: .5; }
+.map.kanto .kt-pref { fill: none; stroke: #5b6475; stroke-width: 1.4; pointer-events: none; }
+.map.kanto .gm-names text { font-weight: 700; fill: #14213d; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; cursor: pointer; }
+.map.kanto .gm-names .leader { stroke: #14213d; stroke-width: .8; }
+.kt-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 900px) { .kt-lists { grid-template-columns: 1fr; } }
+.kt-big { font-size: 1.1rem; line-height: 1.8; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.map.kanto .kt-dot { fill: var(--c); stroke: #fff; stroke-width: 2; cursor: pointer; }

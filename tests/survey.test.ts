@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { amountText, classifyPairs, compareYears, countable, countedAmount, formatManYen, itemSeries, recordTree, sourceHref, yearStatus, yearTotals, yoyPairs } from "../src/survey";
+import { amountText, changeClassOf, classifyPairs, compareYears, muniChanges, countable, countedAmount, formatManYen, itemSeries, recordTree, sourceHref, yearStatus, yearTotals, yoyPairs } from "../src/survey";
 import { checkSurveys, loadSurveys, normalizeBasis, parseCsv } from "../tools/surveys";
 
 const d = loadSurveys(fileURLToPath(new URL("..", import.meta.url)));
@@ -145,5 +145,27 @@ describe("全国の年度ごとの合計と年度の比較", () => {
   it("離れた年度どうし（2021→2025）も比べられる", () => {
     const c = compareYears(d.records, 2021, 2025);
     expect(c.settlement.pairs.map((p) => p.prev.id)).toContain("gm001");
+  });
+});
+
+describe("関東：市町村ごとの2年度の比較", () => {
+  const kanto = d.records.filter((r) => ["08", "09", "10", "11", "12"].includes(r.municipality_code.slice(0, 2)));
+  it("両方の年度にある同じ項目の合計で比べ、決算があれば決算どうし", () => {
+    const m = muniChanges(kanto, 2023, 2024);
+    const takasaki = m.get(code("10", "高崎市"))!;
+    expect(takasaki.group).toBe("settlement");
+    expect(takasaki.ratio).toBeCloseTo(1076700750 / 601238201, 10);
+    expect(m.get(code("09", "足利市"))!.cls).toBe("dec");
+  });
+  it("決算どうしがなければ予算どうし（吉岡町2024→2025）", () => {
+    expect(muniChanges(kanto, 2024, 2025).get(code("10", "吉岡町"))).toMatchObject({ group: "budget", cls: "inc2" });
+  });
+  it("数字がそろわない市町村は結果に入れない（0円扱いにしない）", () => {
+    const m = muniChanges(kanto, 2023, 2024);
+    expect(m.has(code("10", "桐生市"))).toBe(false);
+    expect([...m.values()].every((c) => c.from > 0 && c.pairs.length > 0)).toBe(true);
+  });
+  it("倍率の段階", () => {
+    expect([2, 1.5, 1.2, 1, 0.8].map(changeClassOf)).toEqual(["inc3", "inc2", "inc1", "none", "dec"]);
   });
 });
