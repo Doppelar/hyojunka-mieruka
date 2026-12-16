@@ -3,7 +3,7 @@ import type { AppData, Basis } from "../types";
 import { BASIS_LABEL, changePct, fiscalYear, formatChange, formatOku, formatRatio, formatYen, totalRatio } from "../calc";
 import { Direction } from "../components";
 import { FinancePanel } from "./Finance";
-import { formatManYen, gunmaYears, yearStatus, YEAR_STATUS_LABEL, type YearStatus } from "../gunma";
+import { formatManYen, surveyYears, yearStatus, YEAR_STATUS_LABEL, type YearStatus } from "../survey";
 
 const FIN_KIND: Record<string, string> = { initial_budget: "当初予算", revised_budget: "補正後予算", settlement: "決算" };
 const FIN_STATUS: Record<string, string> = { confirmed: "確認済み", unconfirmed: "未確認", not_found: "公開資料で確認できず" };
@@ -11,18 +11,18 @@ const FIN_STATUS: Record<string, string> = { confirmed: "確認済み", unconfir
 const BASIS_ORDER: Basis[] = ["actual", "budget", "estimate", "unknown"];
 
 export function Years({
-  data, openComparison, year, setYear, openGunma,
+  data, openComparison, year, setYear, openSurvey,
 }: {
   data: AppData;
   openComparison: (id: string) => void;
   year: number | null;
   setYear: (y: number | null) => void;
-  openGunma: () => void;
+  openSurvey: (pref: string) => void;
 }) {
   const allYears = [...new Set([
     ...data.fiscalTotals.map((t) => t.fiscal_year),
     ...data.finance.rows.map((r) => r.fiscal_year),
-    ...gunmaYears(data.gunma.records),
+    ...surveyYears(data.surveys.records),
   ])].sort((a, b) => a - b);
   const fy = year !== null && allYears.includes(year) ? year : null;
   const fiscalTotals = fy === null ? data.fiscalTotals : data.fiscalTotals.filter((t) => t.fiscal_year === fy);
@@ -55,7 +55,7 @@ export function Years({
             <label key={y} className={y === fy ? "on" : ""}><input type="radio" name="years-year" checked={y === fy} onChange={() => setYear(y)} />{fiscalYear(y)}</label>
           ))}
         </fieldset>
-        {fy !== null && <SingleYear data={data} fy={fy} openComparison={openComparison} openGunma={openGunma} />}
+        {fy !== null && <SingleYear data={data} fy={fy} openComparison={openComparison} openSurvey={openSurvey} />}
       </div>
 
       <div className="card">
@@ -154,13 +154,17 @@ export function Years({
   );
 }
 
-function SingleYear({ data, fy, openComparison, openGunma }: { data: AppData; fy: number; openComparison: (id: string) => void; openGunma: () => void }) {
+function SingleYear({ data, fy, openComparison, openSurvey }: { data: AppData; fy: number; openComparison: (id: string) => void; openSurvey: (pref: string) => void }) {
   const obs = data.observations.filter((o) => o.fiscal_year === fy);
   const fin = data.finance.rows.filter((r) => r.fiscal_year === fy);
   const finName = (code: string) => data.finance.municipalities.find((m) => m.municipality_code === code)?.name ?? code;
   const finSeries = (code: string, series: string) => data.finance.series.find((x) => x.municipality_code === code && x.series === series)?.label ?? series;
-  const st = new Map<YearStatus, string[]>([["settlement", []], ["other", []], ["none", []]]);
-  for (const m of data.gunma.municipalities) st.get(yearStatus(data.gunma.records, m.code, fy))?.push(m.name);
+  const prefRows = data.surveys.prefectures.map((p) => {
+    const ms = data.surveys.municipalities.filter((m) => m.pref_code === p.pref_code);
+    const st = new Map<YearStatus, string[]>([["settlement", []], ["other", []], ["none", []]]);
+    for (const m of ms) st.get(yearStatus(data.surveys.records, m.code, fy))?.push(m.name);
+    return { p, st };
+  });
   return (
     <div className="single-year">
       <h3>{fiscalYear(fy)}だけを見る</h3>
@@ -187,13 +191,24 @@ function SingleYear({ data, fy, openComparison, openGunma }: { data: AppData; fy
           ))}
         </ul>
       )}
-      <h4 className="mini">群馬県35市町村の情報システム経費</h4>
-      <ul className="plain-list">
-        {(["settlement", "other", "none"] as YearStatus[]).map((k) => (
-          <li key={k}><b>{YEAR_STATUS_LABEL[k]}：{st.get(k)?.length ?? 0}団体</b>{k !== "none" && (st.get(k)?.length ?? 0) > 0 && <small className="muted">（{st.get(k)?.join("、")}）</small>}</li>
-        ))}
-      </ul>
-      <p><button type="button" className="link" onClick={openGunma}>{fiscalYear(fy)}の群馬県の市町村地図を見る</button></p>
+      <h4 className="mini">県別の市町村調査（一次速報）</h4>
+      <div className="table-wrap">
+        <table>
+          <caption>{fiscalYear(fy)}に額を確認できた市町村の数（金額の合計は出していません）</caption>
+          <thead><tr><th scope="col">県</th>{(["settlement", "other", "none"] as YearStatus[]).map((k) => <th scope="col" key={k}>{YEAR_STATUS_LABEL[k]}</th>)}<th scope="col">地図</th></tr></thead>
+          <tbody>
+            {prefRows.map(({ p, st }) => (
+              <tr key={p.pref_code}>
+                <th scope="row">{p.name}（{p.municipality_count}）</th>
+                {(["settlement", "other", "none"] as YearStatus[]).map((k) => (
+                  <td key={k}>{st.get(k)?.length ?? 0}団体{k !== "none" && (st.get(k)?.length ?? 0) > 0 && <><br /><small className="muted">{st.get(k)?.join("、")}</small></>}</td>
+                ))}
+                <td><button type="button" className="link" onClick={() => openSurvey(p.pref_code)}>{fiscalYear(fy)}の地図</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

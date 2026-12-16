@@ -8,7 +8,7 @@ export async function GET(): Promise<Response> {
   if (!url) return Response.json({ error: "DATABASE_URL が設定されていません" }, { status: 500 });
   const sql = neon(url);
   try {
-    const [meta, sources, prefectures, comparisons, observations, fy, pairs, prefMuni, evidence, fCats, fSeries, fNotes, fRows, gSurvey, gMunis, gRecs] = await Promise.all([
+    const [meta, sources, prefectures, comparisons, observations, fy, pairs, prefMuni, evidence, fCats, fSeries, fNotes, fRows, sPrefs, sMunis, sRecs, sCov] = await Promise.all([
       sql`select key, value from app_meta`,
       sql`select data from sources order by id`,
       sql`select data from prefectures order by code`,
@@ -30,12 +30,14 @@ export async function GET(): Promise<Response> {
       sql`select id, municipality_code, series, fiscal_year, cost_category, amount_kind, amount_yen::text, status,
             carryover_included_yen::text, subsidy_revenue_yen::text, general_fund_yen::text, source_url, source_page, source_label, note
           from municipal_finance order by municipality_code, series, fiscal_year`,
-      sql`select to_char(as_of, 'YYYY-MM-DD') as as_of, status from gunma_survey`,
-      sql`select g.municipality_code as code, m.name, g.status, g.actual_fiscal_years, g.numeric_records, g.source_url, g.note
-          from gunma_municipalities g join municipalities m on m.code = g.municipality_code order by g.municipality_code`,
-      sql`select id, municipality_code, fiscal_year, item, amount_yen::text, basis, cost_category, aggregation_role, parent_id,
-            period, tax_basis, source_url, source_page, note
-          from gunma_cost_records order by municipality_code, fiscal_year, id`,
+      sql`select pref_code, name, to_char(as_of, 'YYYY-MM-DD') as as_of, status, summary, notes, municipality_count
+          from survey_prefectures order by pref_code`,
+      sql`select s.municipality_code as code, s.pref_code, m.name, s.status, s.note, s.source_url
+          from survey_municipalities s join municipalities m on m.code = s.municipality_code order by s.municipality_code`,
+      sql`select id, municipality_code, fiscal_year, fiscal_year_label, item, amount_yen::text, original_value, original_unit,
+            basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note
+          from survey_records order by municipality_code, fiscal_year nulls last, id`,
+      sql`select municipality_code, fiscal_year, status from survey_year_coverage order by municipality_code, fiscal_year`,
     ]);
     const m = Object.fromEntries(meta.map((r) => [r.key, r.value]));
     const body = {
@@ -65,11 +67,11 @@ export async function GET(): Promise<Response> {
           general_fund_yen: num(r.general_fund_yen),
         })),
       },
-      gunma: {
-        as_of: gSurvey[0]?.as_of ?? null,
-        status: gSurvey[0]?.status ?? null,
-        municipalities: gMunis,
-        records: gRecs.map((r) => ({ ...r, amount_yen: num(r.amount_yen) })),
+      surveys: {
+        prefectures: sPrefs,
+        municipalities: sMunis,
+        records: sRecs.map((r) => ({ ...r, amount_yen: num(r.amount_yen) })),
+        coverage: sCov,
       },
     };
     return Response.json(body, { headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=86400" } });

@@ -148,40 +148,53 @@ create table if not exists municipal_finance (
   unique (municipality_code, series, fiscal_year, cost_category, amount_kind)
 );
 
--- 群馬県35市町村の情報システム経費（一次速報）。data/gunma/gunma_system_costs.json から入れる
-create table if not exists gunma_survey (
-  id int primary key check (id = 1),
+-- 県別の市町村システム経費調査（一次速報）。data/surveys/ から tools/surveys.ts でそろえて入れる
+create table if not exists survey_prefectures (
+  pref_code char(2) primary key,
+  name text not null,
   as_of date not null,
-  status text not null
+  status text not null,
+  summary text not null,
+  notes jsonb not null,
+  municipality_count int not null
 );
 
-create table if not exists gunma_municipalities (
+create table if not exists survey_municipalities (
   municipality_code char(6) primary key references municipalities(code),
-  status text not null check (status in ('決算実績あり', '予算・契約・答弁のみ', '具体額未特定')),
-  actual_fiscal_years int[] not null,
-  numeric_records int not null check (numeric_records >= 0),
-  source_url text,
-  note text not null
+  pref_code char(2) not null references survey_prefectures(pref_code),
+  status text not null,
+  note text not null,
+  source_url text
 );
 
--- 金額は資料で確認できた行だけ（未確認の年度は行を作らない＝nullのまま。0は入れない）。
--- 補正予算の減額だけは負の値を持てる
-create table if not exists gunma_cost_records (
+-- 金額は資料で確かめられた行だけ。円にできない値は amount_yen を null にして原数値を残す（0や推測で埋めない）
+create table if not exists survey_records (
   id text primary key,
-  municipality_code char(6) not null references gunma_municipalities(municipality_code),
-  fiscal_year int not null check (fiscal_year between 2000 and 2100),
+  municipality_code char(6) not null references survey_municipalities(municipality_code),
+  fiscal_year int check (fiscal_year between 2000 and 2100),
+  fiscal_year_label text not null,
   item text not null,
-  amount_yen bigint not null,
+  amount_yen bigint,
+  original_value text,
+  original_unit text,
   basis text not null,
+  basis_label text not null,
+  flow text not null check (flow in ('歳出', '歳入')),
   cost_category text not null,
   aggregation_role text not null check (aggregation_role in ('独立項目', '内数')),
-  parent_id text references gunma_cost_records(id) deferrable initially deferred,
+  parent_id text references survey_records(id) deferrable initially deferred,
   period text not null,
-  tax_basis text not null,
   source_url text not null,
   source_page text,
   note text not null,
-  checked_on date not null,
-  check (amount_yen <> 0 and (amount_yen > 0 or basis = '補正予算減額')),
+  check (amount_yen is not null or original_value is not null),
+  check (amount_yen is null or amount_yen >= 0 or basis = '補正予算減額'),
   check ((aggregation_role = '内数') = (parent_id is not null))
+);
+
+create table if not exists survey_year_coverage (
+  municipality_code char(6) not null references survey_municipalities(municipality_code),
+  fiscal_year int not null,
+  status text not null,
+  primary key (municipality_code, fiscal_year)
 );

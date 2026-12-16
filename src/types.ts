@@ -1,5 +1,5 @@
 import type { DirectionEvidenceRow, FinanceRow } from "./direction";
-import type { GunmaData } from "./gunma";
+import type { SurveyData } from "./survey";
 // data/*.json の型。値の意味は data/metadata.json と同梱の指示書に従う。
 // null は「未確認・記載なし・比較不能」で、0 とは別物として扱う。
 
@@ -176,7 +176,7 @@ export interface FinanceData {
 export interface AppData extends Dataset {
   directionEvidence: DirectionEvidenceRow[];
   finance: FinanceData;
-  gunma: GunmaData;
+  surveys: SurveyData;
   gyomu: string[];
   observations: Observation[];
   fiscalTotals: FiscalTotalRow[];

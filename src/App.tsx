@@ -8,7 +8,7 @@ import { Compare } from "./views/Compare";
 import { Prefectures } from "./views/Prefectures";
 import { SourcesView } from "./views/SourcesView";
 import { Years } from "./views/Years";
-import { Gunma } from "./views/Gunma";
+import { Survey } from "./views/Survey";
 import { buildChange } from "./change";
 import { MapPatterns } from "./maps";
 
@@ -17,11 +17,15 @@ const TABS = [
   { id: "compare", label: "自治体・業務の比較" },
   { id: "prefectures", label: "増減の全国地図" },
   { id: "years", label: "年度別の集計" },
-  { id: "gunma", label: "群馬県の市町村（年度別）" },
+  { id: "survey", label: "県別・市町村（年度別）" },
   { id: "sources", label: "出典とデータ" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
-const tabFromHash = (): TabId => TABS.find((t) => t.id === location.hash.slice(1))?.id ?? "overview";
+// 以前の「#gunma」へのリンクも県別の画面で開く
+const tabFromHash = (): TabId => {
+  const h = location.hash.slice(1) === "gunma" ? "survey" : location.hash.slice(1);
+  return TABS.find((t) => t.id === h)?.id ?? "overview";
+};
 
 type LoadState =
   | { kind: "loading" }
@@ -56,6 +60,7 @@ export default function App() {
   const [prefCode, setPrefCode] = useState<string | null>(null);
   // 年度別の集計と群馬県の地図で共有する「選んだ年度」（null は全年度）
   const [year, setYear] = useState<number | null>(null);
+  const [surveyPref, setSurveyPref] = useState<string | null>(null);
 
   useEffect(() => {
     loadDataset().then(setState);
@@ -121,8 +126,8 @@ export default function App() {
             {tab === "prefectures" && (
               <Prefectures data={state.data} sources={sources} change={change!} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
             )}
-            {tab === "years" && <Years data={state.data} openComparison={openComparison} year={year} setYear={setYear} openGunma={() => go("gunma")} />}
-            {tab === "gunma" && <Gunma data={state.data} year={year} setYear={setYear} />}
+            {tab === "years" && <Years data={state.data} openComparison={openComparison} year={year} setYear={setYear} openSurvey={(p) => { setSurveyPref(p); go("survey"); }} />}
+            {tab === "survey" && <Survey data={state.data} pref={surveyPref} setPref={setSurveyPref} year={year} setYear={setYear} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}
           </>
         )}
