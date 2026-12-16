@@ -1,0 +1,87 @@
+﻿id,municipality,fiscal_year,item,amount_yen,basis,cost_category,aggregation_role,parent_id,period,tax_basis,source_url,source_page,note,checked_on
+gm001,高崎市,2021,情報システム経費,647312756,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.takasaki.gunma.jp/uploaded/attachment/3797.pdf,37,"保守・移行・機器更新等の分離未了。2025年度は前年度繰越68,225,300円を含む。",2026-12-16
+gm002,高崎市,2022,情報システム経費,626108550,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.takasaki.gunma.jp/uploaded/attachment/3794.pdf,37,"保守・移行・機器更新等の分離未了。2025年度は前年度繰越68,225,300円を含む。",2026-12-16
+gm003,高崎市,2023,情報システム経費,601238201,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.takasaki.gunma.jp/uploaded/attachment/24366.pdf,37,"保守・移行・機器更新等の分離未了。2025年度は前年度繰越68,225,300円を含む。",2026-12-16
+gm004,高崎市,2024,情報システム経費,1076700750,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.takasaki.gunma.jp/uploaded/attachment/33637.pdf,37,"保守・移行・機器更新等の分離未了。2025年度は前年度繰越68,225,300円を含む。",2026-12-16
+gm005,高崎市,2025,情報システム経費,981122437,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.takasaki.gunma.jp/uploaded/attachment/44090.pdf,38,"保守・移行・機器更新等の分離未了。2025年度は前年度繰越68,225,300円を含む。",2026-12-16
+gm006,太田市,2024,情報推進費,473068372,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,情報管理経費とプログラミング学校運営を含む。市全体の全システム費ではない。,2026-12-16
+gm007,太田市,2024,情報管理経費,437285721,決算実績,混合経費,内数,gm006,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm008,太田市,2024,各種機器保守点検委託料,102176382,決算実績,保守,内数,gm007,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm009,太田市,2024,各種機器借上料,145872010,決算実績,機器リース,内数,gm007,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm010,太田市,2024,システム使用料,18119735,決算実績,使用料,内数,gm007,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm011,太田市,2024,備品購入費,80168110,決算実績,機器購入,内数,gm007,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm012,太田市,2024,おおたプログラミング学校運営事業,35782651,決算実績,その他DX,内数,gm006,単年度,資料表記による,https://www.city.ota.gunma.jp/uploaded/attachment/34986.pdf,PDF165 / 本文150,,2026-12-16
+gm013,沼田市,2024,行政情報化推進事業,184906000,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.numata.gunma.jp/_res/projects/default_project/_page_/001/003/365/r6kessannnikakaru.pdf,本文12,DX人材研修・複合機・スキャナー等を含む。原資料千円単位。,2026-12-16
+gm014,館林市,2024,情報化推進事業,139861000,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.tatebayashi.gunma.jp/s003/shisei/040/100/180/020/03shiryo2.pdf#page=90,整理番号48・令和6年度事業実績,"電子申請、LINE、標準化、イントラネット保守、AI/RPA等を含む。計画額151,392千円とは異なる。",2026-12-16
+gm015,渋川市,2024,情報システム運用事業,208850000,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.shibukawa.lg.jp/manage/contents/upload/68f1d088891d6.pdf#page=41,本文39 / No.124,基幹・LGWAN・機器ネットワーク・RPA/AI-OCR・会議録・公衆Wi-Fi等を含む。,2026-12-16
+gm016,藤岡市,2024,電算管理事業,163900000,決算実績,運用・保守,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R6jimujigyo_hyoka_kekka.pdf#page=19,情報化推進事業・事業番号501,基幹・財務会計・グループウェア・サーバ・ネットワーク等。保守だけの額ではない。,2026-12-16
+gm017,藤岡市,2024,自治体情報システム標準化・共通化対応事業,70280000,決算実績,標準化移行,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R6jimujigyo_hyoka_kekka.pdf#page=19,情報化推進事業・事業番号501,"特定財源の国費70,280千円。2026年1月稼働予定の記載。",2026-12-16
+gm018,藤岡市,2024,新規パソコン導入事業,5555000,決算実績,機器更新,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R6jimujigyo_hyoka_kekka.pdf#page=19,情報化推進事業・事業番号501,,2026-12-16
+gm019,藤岡市,2024,地域活性化起業人事業,5600000,決算実績,その他DX,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R6jimujigyo_hyoka_kekka.pdf#page=19,情報化推進事業・事業番号501,,2026-12-16
+gm020,藤岡市,2024,電子決裁・文書管理システム導入事業（繰越明許）,18137000,決算実績,新規構築,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R6jimujigyo_hyoka_kekka.pdf#page=19,情報化推進事業・事業番号501,繰越事業の執行額。翌年度へ未執行の金額ではない。,2026-12-16
+gm021,藤岡市,2023,自治体情報システム標準化・共通化対応業務,34100000,決算実績,標準化移行,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/39/R5ikensyo1-1.pdf#page=39,主な支出済額,2024年度の対応事業と名称・対象範囲の継続性は追加照合が必要。,2026-12-16
+gm022,富岡市,2024,デジタル化推進事業,294208212,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37 / 本文71–74,,2026-12-16
+gm023,富岡市,2024,団体内統合宛名システム保守委託料,415800,決算実績,保守,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm024,富岡市,2024,住民・税情報システムネットワーク機器保守委託料,757680,決算実績,保守,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm025,富岡市,2024,住民・税情報システム（マイナンバー制度）改修委託料,1210000,決算実績,制度改修,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm026,富岡市,2024,マイナンバー系ネットワーク強靭化対策ソフトウェア保守委託料,1370820,決算実績,保守,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm027,富岡市,2024,住民・税情報システム標準化委託料,97161400,決算実績,標準化移行,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm028,富岡市,2024,庁内ネットワークシステム保守委託料,4224000,決算実績,保守,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm029,富岡市,2024,ガバメントクラウド運用管理補助委託料,6662700,決算実績,クラウド運用管理,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm030,富岡市,2024,情報資産管理システム保守委託料,517198,決算実績,保守,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm031,富岡市,2024,住民・税情報システム及び機器リース料,31314833,決算実績,機器・システムリース,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm032,富岡市,2024,パソコン・プリンターリース料,20058665,決算実績,機器リース,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm033,富岡市,2024,庁内ネットワークシステム機器リース料,48793668,決算実績,機器リース,内数,gm022,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF36–37,掲載した内訳は一部。これらだけの合計は事業総額に一致しない。,2026-12-16
+gm034,富岡市,2024,戸籍情報システム標準化委託料,2112000,決算実績,標準化移行,独立項目,,単年度,資料表記による,https://www.city.tomioka.lg.jp/www/contents/1761717829144/files/2024ippannkaikei.pdf,PDF48 / 本文95–96,デジタル化推進事業とは別の戸籍住民基本台帳費に掲載。,2026-12-16
+gm035,中之条町,2021,情報化推進対策事業,65350432,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.nakanojo.gunma.jp/uploaded/attachment/3247.pdf,PDF39,システム・ネットワーク保守と更新・DX施策を含む。2025年度資料は標準準拠システム・ガバメントクラウドへの移行完了を記載。,2026-12-16
+gm036,中之条町,2022,情報化推進対策事業,85756309,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.nakanojo.gunma.jp/uploaded/attachment/4041.pdf,PDF39,システム・ネットワーク保守と更新・DX施策を含む。2025年度資料は標準準拠システム・ガバメントクラウドへの移行完了を記載。,2026-12-16
+gm037,中之条町,2023,情報化推進対策事業,69213079,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.nakanojo.gunma.jp/uploaded/attachment/4749.pdf,PDF38,システム・ネットワーク保守と更新・DX施策を含む。2025年度資料は標準準拠システム・ガバメントクラウドへの移行完了を記載。,2026-12-16
+gm038,中之条町,2024,情報化推進対策事業,88435400,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.nakanojo.gunma.jp/uploaded/attachment/5694.pdf,PDF37,システム・ネットワーク保守と更新・DX施策を含む。2025年度資料は標準準拠システム・ガバメントクラウドへの移行完了を記載。,2026-12-16
+gm039,中之条町,2025,情報化推進対策事業,142688957,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.nakanojo.gunma.jp/uploaded/attachment/6560.pdf,PDF37,システム・ネットワーク保守と更新・DX施策を含む。2025年度資料は標準準拠システム・ガバメントクラウドへの移行完了を記載。,2026-12-16
+gm040,片品村,2024,情報政策事務,29016675,決算実績,混合経費,独立項目,,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R6ippan-kessan.pdf,PDF28–29,"2024年度は別記の明許繰越15,081,000円を含まない。この通常欄だけで前年比を計算しない。",2026-12-16
+gm041,片品村,2024,情報政策事務（明許繰越）,15081000,決算実績,工事,独立項目,,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R6ippan-kessan.pdf,PDF29,"当年度に執行した前年度繰越工事。通常欄との合計は44,097,675円。",2026-12-16
+gm042,片品村,2024,管理委託料,1844370,決算実績,管理委託,内数,gm040,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R6ippan-kessan.pdf,PDF28–29,委託の具体的システム名はこの欄だけでは不明。,2026-12-16
+gm043,片品村,2024,使用料及び賃借料,19703103,決算実績,使用料・リース,内数,gm040,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R6ippan-kessan.pdf,PDF28–29,委託の具体的システム名はこの欄だけでは不明。,2026-12-16
+gm044,片品村,2025,情報政策事務,146584873,決算実績,混合経費,独立項目,,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R7ippan7.pdf,PDF28–29,移行・更新等を含む可能性があり、純粋な運用費として比較しない。,2026-12-16
+gm045,片品村,2025,事業委託料,87307000,決算実績,事業委託,内数,gm044,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R7ippan7.pdf,PDF28–29,委託の具体的システム名はこの欄だけでは不明。,2026-12-16
+gm046,片品村,2025,管理委託料,9001520,決算実績,管理委託,内数,gm044,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R7ippan7.pdf,PDF28–29,委託の具体的システム名はこの欄だけでは不明。,2026-12-16
+gm047,片品村,2025,使用料及び賃借料,26723828,決算実績,使用料・リース,内数,gm044,単年度,資料表記による,https://vill.katashina.gunma.jp/gaiyou/kakuka/soumu/zaisei/files/R7ippan7.pdf,PDF28–29,委託の具体的システム名はこの欄だけでは不明。,2026-12-16
+gm048,大泉町,2022,情報システム事業,100302017,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2022/R4kessan/R4kessansyo.pdf,PDF51,各課別システムの全てを含むとは限らない。,2026-12-16
+gm049,大泉町,2022,情報システム管理事業,7301484,決算実績,混合経費,内数,gm048,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2022/R4kessan/R4kessansyo.pdf,PDF51,,2026-12-16
+gm050,大泉町,2022,行政情報システム推進事業,39202548,決算実績,混合経費,内数,gm048,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2022/R4kessan/R4kessansyo.pdf,PDF51,,2026-12-16
+gm051,大泉町,2022,地域情報システム推進事業,3350160,決算実績,混合経費,内数,gm048,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2022/R4kessan/R4kessansyo.pdf,PDF51,,2026-12-16
+gm052,大泉町,2022,住民情報システム推進事業,50447825,決算実績,混合経費,内数,gm048,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2022/R4kessan/R4kessansyo.pdf,PDF51,,2026-12-16
+gm053,大泉町,2023,情報システム事業,117140760,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,各課別システムの全てを含むとは限らない。,2026-12-16
+gm054,大泉町,2023,情報システム管理事業,7334543,決算実績,混合経費,内数,gm053,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,,2026-12-16
+gm055,大泉町,2023,行政情報システム推進事業,38498820,決算実績,混合経費,内数,gm053,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,,2026-12-16
+gm056,大泉町,2023,地域情報システム推進事業,5095444,決算実績,混合経費,内数,gm053,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,,2026-12-16
+gm057,大泉町,2023,住民情報システム推進事業,66211953,決算実績,混合経費,内数,gm053,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,,2026-12-16
+gm058,大泉町,2023,基幹系システム保守委託料,24439800,決算実績,保守名目（改修等の包含未確認）,内数,gm057,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2023/212300917499001728529154/R5kessansho.pdf,PDF49,名称が保守委託料でも移行・改修費が含まれるか不明。差額を標準化による恒常的増額と断定しない。,2026-12-16
+gm059,大泉町,2024,情報システム事業,271344989,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,各課別システムの全てを含むとは限らない。,2026-12-16
+gm060,大泉町,2024,情報システム管理事業,7292467,決算実績,混合経費,内数,gm059,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,,2026-12-16
+gm061,大泉町,2024,行政情報システム推進事業,39318875,決算実績,混合経費,内数,gm059,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,,2026-12-16
+gm062,大泉町,2024,地域情報システム推進事業,5559174,決算実績,混合経費,内数,gm059,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,,2026-12-16
+gm063,大泉町,2024,住民情報システム推進事業,219174473,決算実績,混合経費,内数,gm059,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,,2026-12-16
+gm064,大泉町,2024,基幹系システム保守委託料,172627400,決算実績,保守名目（改修等の包含未確認）,内数,gm063,単年度,資料表記による,https://www.town.oizumi.gunma.jp/s026/gyosei/010/010/2024/R6kessansho4.pdf,PDF50–51,名称が保守委託料でも移行・改修費が含まれるか不明。差額を標準化による恒常的増額と断定しない。,2026-12-16
+gm065,みなかみ町,2024,庁内基幹系システム運営事業,128296283,決算実績,運用・移行混合,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R6_kessan_09.pdf,PDF231,公式成果報告書を直接取得して確認。基幹系は2024年度中に標準準拠・ガバメントクラウドの利用開始と記載。市町村全体IT総額ではない。,2026-12-16
+gm066,みなかみ町,2024,庁内情報系システム運営事業,101524096,決算実績,運用・更新混合,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R6_kessan_09.pdf,PDF232,公式成果報告書を直接取得して確認。基幹系は2024年度中に標準準拠・ガバメントクラウドの利用開始と記載。市町村全体IT総額ではない。,2026-12-16
+gm067,みなかみ町,2024,情報セキュリティ対策事業,18299054,決算実績,セキュリティ,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R6_kessan_09.pdf,PDF232,公式成果報告書を直接取得して確認。基幹系は2024年度中に標準準拠・ガバメントクラウドの利用開始と記載。市町村全体IT総額ではない。,2026-12-16
+gm068,みなかみ町,2024,群馬県情報化推進協議会参画事業,1911664,決算実績,負担金,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R6_kessan_09.pdf,PDF231,公式成果報告書を直接取得して確認。基幹系は2024年度中に標準準拠・ガバメントクラウドの利用開始と記載。市町村全体IT総額ではない。,2026-12-16
+gm069,昭和村,2023,年間ランニングコスト,61030000,議会答弁・移行前経費,年間運用費,独立項目,,単年度,資料表記による,https://www.vill.showa.gunma.jp/kurashi/gyousei/assembly/files/01/20250908_honbun.pdf#page=35,本文35,2025-09-08答弁。2025年度は約額で決算確定前。対象業務の内訳はこの答弁に記載なし。,2026-12-16
+gm070,昭和村,2025,年間ランニングコスト,94690000,議会答弁・年度途中の概算,年間運用費,独立項目,,単年度,資料表記による,https://www.vill.showa.gunma.jp/kurashi/gyousei/assembly/files/01/20250908_honbun.pdf#page=35,本文35,2025-09-08答弁。2025年度は約額で決算確定前。対象業務の内訳はこの答弁に記載なし。,2026-12-16
+gm071,吉岡町,2024,電子計算費（企画室）,155044000,当初予算,混合経費,独立項目,,単年度,資料表記による,https://www.town.yoshioka.lg.jp/chousei/pdf/f1597c0fc09e7ae02de8f58e2dde6e00_4.pdf#page=28,本文27,2025年度の前年度当初欄と比較。決算ではない。基幹・庁内ネットワーク・DX等。,2026-12-16
+gm072,吉岡町,2025,電子計算費（企画室）,302479000,当初予算,混合経費,独立項目,,単年度,資料表記による,https://www.town.yoshioka.lg.jp/chousei/pdf/f1597c0fc09e7ae02de8f58e2dde6e00_4.pdf#page=28,本文27,2025年度の前年度当初欄と比較。決算ではない。基幹・庁内ネットワーク・DX等。,2026-12-16
+gm073,前橋市,2024,情報システム運用事業,1640204000,当初予算案,混合経費,独立項目,,単年度,資料表記による,https://www.city.maebashi.gunma.jp/material/files/group/7/safsjoasfas.pdf#page=16,本文13,案の資料。成立額・決算との照合未了。,2026-12-16
+gm074,前橋市,2024,基幹情報システム標準化対応,760926000,当初予算案,標準化移行,内数,gm073,単年度,資料表記による,https://www.city.maebashi.gunma.jp/material/files/group/7/safsjoasfas.pdf#page=16,本文13,,2026-12-16
+gm075,高山村,2024,標準化に向けたサーバー入替費用,25500000,補正予算増額,標準化移行,独立項目,,単年度,資料表記による,https://www.vill.takayama.gunma.jp/~info/gikai/gikaidayori/92.pdf#page=7,補正予算議案第50号,一般会計補正第3号。年間総額でも決算額でもない。,2026-12-16
+gm076,板倉町,2024,戸籍・戸籍附票標準準拠システム移行業務委託,8998000,契約額,標準化移行,独立項目,,2024-11-01～2026-03-23,税込,https://www.town.itakura.gunma.jp/cont/s005000/d005040/20241028zuiikeiyaku.pdf,1,複数年度契約。2024年度全額支出とは扱わない。,2026-12-16
+gm077,嬬恋村,2025,戸籍情報及び戸籍附票システムの標準準拠システム移行業務,8998000,契約額,標準化移行,独立項目,,2025-07-16～2026-03-31,資料表記による,https://www.vill.tsumagoi.gunma.jp/www/contents/1760515071393/simple/R7.10zuikeikouhyou.pdf#page=1,No.10,村全体の移行費ではなく戸籍関係の単一契約。,2026-12-16
+gm078,明和町,2025,標準化システム稼働延期に伴う情報推進費リース料減額,-20000000,補正予算減額,使用料・リース,独立項目,,単年度,資料表記による,https://www.town.meiwa.gunma.jp/section/kaigiroku/r805/r08/r0803t01.html,2026年3月定例会第1号,令和7年度の補正説明。延期による執行時期の変更であり恒常的コスト削減ではない。,2026-12-16
+gm079,藤岡市,2025,情報化推進事業・事業費計（人件費別）,431086000,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R7gyouseki-hyouka-kouhyou.pdf,PDF34,"人件費17,700千円は含まない。四事務事業の合計と千円単位の丸め差1千円がある。",2026-12-16
+gm080,藤岡市,2025,電算管理事業,225731000,決算実績,運用・保守,内数,gm079,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R7gyouseki-hyouka-kouhyou.pdf,PDF34,2026年1月13日標準化運用開始。資料はシステム利用料等の増額を明記。移行対応事業は完了し2026年度以降は電算管理事業内で運用。,2026-12-16
+gm081,藤岡市,2025,自治体情報システム標準化・共通化対応事業,198765000,決算実績,標準化移行,内数,gm079,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R7gyouseki-hyouka-kouhyou.pdf,PDF34,2026年1月13日標準化運用開始。資料はシステム利用料等の増額を明記。移行対応事業は完了し2026年度以降は電算管理事業内で運用。,2026-12-16
+gm082,藤岡市,2025,新規パソコン導入事業,989000,決算実績,機器更新,内数,gm079,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R7gyouseki-hyouka-kouhyou.pdf,PDF34,2026年1月13日標準化運用開始。資料はシステム利用料等の増額を明記。移行対応事業は完了し2026年度以降は電算管理事業内で運用。,2026-12-16
+gm083,藤岡市,2025,地域活性化起業人事業,5600000,決算実績,その他DX,内数,gm079,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/R7gyouseki-hyouka-kouhyou.pdf,PDF34,2026年1月13日標準化運用開始。資料はシステム利用料等の増額を明記。移行対応事業は完了し2026年度以降は電算管理事業内で運用。,2026-12-16
+gm084,藤岡市,2023,電算管理事業,181246000,決算実績,運用・保守,独立項目,,単年度,資料表記による,https://www.city.fujioka.gunma.jp/material/files/group/50/05_gyouseihyoka_kouhyo.pdf,PDF22,"公式評価シートを直接取得して確認。標準化対応業務34,100,000円とは資料・計上範囲の照合が必要。",2026-12-16
+gm085,みなかみ町,2023,庁内基幹系システム運営事業,39563417,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R5_syuyousesaku_seikahoukoku.pdf,PDF242 / 本文240,公式成果報告書を直接取得して確認。2024年度は移行年のため差額を恒常的な保守費増としない。,2026-12-16
+gm086,みなかみ町,2023,庁内情報系システム運営事業,89160223,決算実績,混合経費,独立項目,,単年度,資料表記による,https://www.town.minakami.gunma.jp/politics/07zaisei/kessan/files/R5_syuyousesaku_seikahoukoku.pdf,PDF242 / 本文240,公式成果報告書を直接取得して確認。2024年度は移行年のため差額を恒常的な保守費増としない。,2026-12-16

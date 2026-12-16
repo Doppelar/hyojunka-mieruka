@@ -8,6 +8,7 @@ import { Compare } from "./views/Compare";
 import { Prefectures } from "./views/Prefectures";
 import { SourcesView } from "./views/SourcesView";
 import { Years } from "./views/Years";
+import { Gunma } from "./views/Gunma";
 import { buildChange } from "./change";
 import { MapPatterns } from "./maps";
 
@@ -16,6 +17,7 @@ const TABS = [
   { id: "compare", label: "自治体・業務の比較" },
   { id: "prefectures", label: "増減の全国地図" },
   { id: "years", label: "年度別の集計" },
+  { id: "gunma", label: "群馬県の市町村（年度別）" },
   { id: "sources", label: "出典とデータ" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -52,6 +54,8 @@ export default function App() {
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [prefCode, setPrefCode] = useState<string | null>(null);
+  // 年度別の集計と群馬県の地図で共有する「選んだ年度」（null は全年度）
+  const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
     loadDataset().then(setState);
@@ -117,7 +121,8 @@ export default function App() {
             {tab === "prefectures" && (
               <Prefectures data={state.data} sources={sources} change={change!} openComparison={openComparison} selectedCode={prefCode} setSelectedCode={setPrefCode} />
             )}
-            {tab === "years" && <Years data={state.data} openComparison={openComparison} />}
+            {tab === "years" && <Years data={state.data} openComparison={openComparison} year={year} setYear={setYear} openGunma={() => go("gunma")} />}
+            {tab === "gunma" && <Gunma data={state.data} year={year} setYear={setYear} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}
           </>
         )}

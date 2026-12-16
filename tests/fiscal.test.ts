@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { fiscalYearTotals, MUNICIPALITY_LINKS, observationsFrom, pairedTotals } from "../src/fiscal";
 import { validateApi } from "../src/validate";
 import type { Comparison } from "../src/types";
+import { loadGunma } from "./gunma-data";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const comparisons = read("comparisons.json") as Comparison[];
@@ -58,6 +59,7 @@ describe("/api/dataset の検証", () => {
     gyomu: ["住民基本台帳"], observations: obs, fiscalTotals: fiscalYearTotals(obs), pairedTotals: pairedTotals(obs),
     prefMunicipalities: [{ pref_code: "01", municipalities: 179, tokutei_municipalities: 50, tokutei_systems: 200 }],
     directionEvidence: read("direction-evidence.json"),
+    gunma: loadGunma(),
     finance: (({ categories, series, municipalities, rows }) => ({ categories, series, municipalities: municipalities.map((m: object) => ({ ...m, name: "高崎市", pref_code: "10" })), rows }))(read("municipal-finance.json")),
   };
   it("正しい応答は通る", () => {
@@ -76,5 +78,11 @@ describe("/api/dataset の検証", () => {
     const r = validateApi({ ...base, finance: { ...base.finance, rows } });
     expect(r.data).toBeNull();
     expect(r.issues.some((i) => i.recordId === "T-SP-2021")).toBe(true);
+  });
+  it("群馬県の行で、金額0（未確認を0埋め）や親のない内数はエラーにする", () => {
+    const records = base.gunma.records.map((r) => (r.id === "gm013" ? { ...r, amount_yen: 0 } : r.id === "gm008" ? { ...r, parent_id: null } : r));
+    const r = validateApi({ ...base, gunma: { ...base.gunma, records } });
+    expect(r.data).toBeNull();
+    expect(r.issues.map((i) => i.recordId)).toEqual(expect.arrayContaining(["gm013", "gm008"]));
   });
 });

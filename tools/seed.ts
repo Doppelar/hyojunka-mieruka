@@ -8,6 +8,7 @@ import { neon } from "@neondatabase/serverless";
 import { validateDataset } from "../src/validate.ts";
 import { fiscalYearTotals, MUNICIPALITY_LINKS, observationsFrom, pairedTotals } from "../src/fiscal.ts";
 import { DANTAI, GYOMU } from "../data/tokutei-data.js";
+import { EXCLUDED_PAIRS, GUNMA_STATUS } from "../src/gunma.ts";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(root, "data", f), "utf8"));
@@ -58,6 +59,52 @@ for (const r of finance.rows) {
   if (!munis.some((m) => m.code === r.municipality_code)) throw new Error(`${r.id}: 団体コードがありません`);
 }
 
+// 群馬県35市町村の情報システム経費（一次速報）
+const gunmaRaw = read("gunma/gunma_system_costs.json") as {
+  as_of: string; status: string;
+  municipalities: { municipality: string; municipality_code_5: string; status: string; actual_fiscal_years: string; numeric_records: number; source_url: string; note: string }[];
+  records: { id: string; municipality: string; fiscal_year: number; item: string; amount_yen: number; basis: string; cost_category: string; aggregation_role: string; parent_id: string; period: string; tax_basis: string; source_url: string; source_page: string; note: string; checked_on: string }[];
+};
+const gunmaPref = munis.filter((m) => m.pref_code === "10");
+const gunmaCode = new Map<string, string>();
+for (const g of gunmaRaw.municipalities) {
+  const m = gunmaPref.find((x) => x.name === g.municipality);
+  if (!m || m.code.slice(0, 5) !== g.municipality_code_5) throw new Error(`群馬県 ${g.municipality} の団体コード ${g.municipality_code_5} が一致しません`);
+  if (!(GUNMA_STATUS as readonly string[]).includes(g.status)) throw new Error(`群馬県 ${g.municipality} の確認状況が不明です: ${g.status}`);
+  gunmaCode.set(g.municipality, m.code);
+}
+if (gunmaCode.size !== 35 || gunmaPref.length !== 35) throw new Error("群馬県の市町村が35団体ではありません");
+const gunmaIds = new Set(gunmaRaw.records.map((r) => r.id));
+const gunmaRecords = gunmaRaw.records.map((r) => {
+  const code = gunmaCode.get(r.municipality);
+  if (!code) throw new Error(`${r.id}: 自治体 ${r.municipality} が35団体の一覧にありません`);
+  if (!Number.isInteger(r.amount_yen) || r.amount_yen === 0) throw new Error(`${r.id}: 金額が0でない整数円ではありません`);
+  if (r.amount_yen < 0 && r.basis !== "補正予算減額") throw new Error(`${r.id}: 負の金額は補正予算減額だけです`);
+  if ((r.aggregation_role === "内数") !== Boolean(r.parent_id)) throw new Error(`${r.id}: 内数の行だけが親を持ちます`);
+  if (r.parent_id && !gunmaIds.has(r.parent_id)) throw new Error(`${r.id}: 親 ${r.parent_id} がありません`);
+  if (!/^https?:\/\//.test(r.source_url)) throw new Error(`${r.id}: 出典URLがありません`);
+  return { ...r, municipality_code: code, parent_id: r.parent_id || null, source_page: r.source_page || null };
+});
+for (const g of gunmaRaw.municipalities) {
+  const n = gunmaRecords.filter((r) => r.municipality === g.municipality).length;
+  if (n !== g.numeric_records) throw new Error(`群馬県 ${g.municipality}: 件数 ${g.numeric_records} と行数 ${n} が一致しません`);
+}
+for (const e of EXCLUDED_PAIRS) if (gunmaCode.get(e.name) !== e.code) throw new Error(`比較除外 ${e.name} の団体コードが一致しません`);
+// 高崎市の決算は財政データ（municipal-finance.json）と同じ値であること
+for (const r of gunmaRecords.filter((x) => x.municipality === "高崎市" && x.item === "情報システム経費")) {
+  const f = (finance.rows as { municipality_code: string; series?: string; fiscal_year?: number; amount_yen: number | null }[])
+    .find((x) => x.municipality_code === "102024" && x.series === "information_system_expense" && x.fiscal_year === r.fiscal_year);
+  if (!f || f.amount_yen !== r.amount_yen) throw new Error(`${r.id}: 高崎市の財政データと金額が一致しません`);
+}
+const gunmaMunis = gunmaRaw.municipalities.map((g) => ({
+  municipality_code: gunmaCode.get(g.municipality),
+  status: g.status,
+  actual_fiscal_years: g.actual_fiscal_years ? g.actual_fiscal_years.split(",").map(Number) : [],
+  numeric_records: g.numeric_records,
+  source_url: g.source_url || null,
+  note: g.note,
+}));
+
 const sql = neon(url);
 const schema = fs.readFileSync(path.join(root, "db/schema.sql"), "utf8");
 for (const stmt of schema.split(/;\s*$/m).map((s) => s.trim()).filter((s) => s && !/^(--[^\n]*\n?)*$/.test(s))) {
@@ -66,6 +113,9 @@ for (const stmt of schema.split(/;\s*$/m).map((s) => s.trim()).filter((s) => s &
 
 const j = (v: unknown) => JSON.stringify(v);
 await sql.transaction([
+  sql.query("delete from gunma_cost_records"),
+  sql.query("delete from gunma_municipalities"),
+  sql.query("delete from gunma_survey"),
   sql.query("delete from municipal_finance"),
   sql.query("delete from finance_municipality_notes"),
   sql.query("delete from finance_series"),
@@ -145,6 +195,22 @@ await sql.transaction([
        general_fund_yen bigint, source_url text, source_page int, source_label text, note text)`,
     [j(finance.rows)],
   ),
+  sql.query("insert into gunma_survey (id, as_of, status) values (1, $1::date, $2)", [gunmaRaw.as_of, gunmaRaw.status]),
+  sql.query(
+    `insert into gunma_municipalities (municipality_code, status, actual_fiscal_years, numeric_records, source_url, note)
+     select municipality_code, status, array(select jsonb_array_elements_text(actual_fiscal_years)::int), numeric_records, source_url, note
+     from jsonb_to_recordset($1::jsonb) as t(municipality_code text, status text, actual_fiscal_years jsonb, numeric_records int, source_url text, note text)`,
+    [j(gunmaMunis)],
+  ),
+  sql.query(
+    `insert into gunma_cost_records (id, municipality_code, fiscal_year, item, amount_yen, basis, cost_category, aggregation_role, parent_id,
+       period, tax_basis, source_url, source_page, note, checked_on)
+     select id, municipality_code, fiscal_year, item, amount_yen, basis, cost_category, aggregation_role, parent_id,
+       period, tax_basis, source_url, source_page, note, checked_on::date
+     from jsonb_to_recordset($1::jsonb) as t(id text, municipality_code text, fiscal_year int, item text, amount_yen bigint, basis text,
+       cost_category text, aggregation_role text, parent_id text, period text, tax_basis text, source_url text, source_page text, note text, checked_on text)`,
+    [j(gunmaRecords)],
+  ),
 ]);
 
 // DBのビューとアプリの計算を突き合わせる
@@ -155,7 +221,7 @@ const dbPair = (await sql.query("select before_fiscal_year, after_fiscal_year, b
 const appPair = pairedTotals(obs);
 const pairOk = dbPair.length === appPair.length && appPair.every((t, i) => Number(dbPair[i].before_yen) === t.before_yen && Number(dbPair[i].after_yen) === t.after_yen);
 const counts = await sql.query(
-  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f",
+  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f, (select count(*) from gunma_municipalities) gm, (select count(*) from gunma_cost_records) gr",
 );
 console.log("件数", counts[0]);
 console.log("年度別合計", dbFy.map((t) => `${t.fiscal_year}年度 ${Number(t.total_yen).toLocaleString()}円（${t.count}件）`).join(" / "));

@@ -275,3 +275,25 @@ td.na { color: var(--ink-2); background: #f7f8fa; }
   .col-x { font-size: .7rem; }
   .col-bar { width: 80%; }
 }
+
+/* 群馬県35市町村（年度を選ぶ地図） */
+.gst-settlement { --c: #2a6fc9; }
+.gst-other { --c: #0f9d8a; }
+.gst-none { --c: #dde1e8; }
+.sw.gst-settlement, .sw.gst-other { background: var(--c); }
+.sw.gst-none { background: var(--c); border: 1px solid #b8bec8; }
+.map .area[class*="gst-"] { fill: var(--c); }
+.badge.gst-badge { background: #eef1f6; color: var(--ink); border: 1px solid #c9ced6; }
+fieldset.year-pick label { border: 1px solid #c9ced6; border-radius: 999px; padding: 2px 12px 2px 8px; background: #fff; }
+fieldset.year-pick label.on { border-color: var(--ink); background: #14213d; color: #fff; }
+fieldset.year-pick label.on .muted { color: #d9deea; }
+.map.gunma .gm-names text { font-size: 11px; font-weight: 700; fill: #14213d; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; cursor: pointer; }
+.gm-tree { list-style: none; padding-left: 0; }
+.gm-tree li { margin: 0 0 8px; }
+.gm-tree li.inner { border-left: 2px solid #e3e7ee; }
+.tag { display: inline-block; font-size: .78rem; padding: 0 6px; border-radius: 4px; background: #eef1f6; color: var(--ink-2); margin-right: 4px; }
+.gm-series th, .gm-series td { white-space: nowrap; font-size: .85rem; }
+.gm-series .cur { background: #fff6d6; }
+.plain-list.tight li { margin: 0; }
+.gunma-table tr.sel-row { background: #fff6d6; }
+.map.gunma .gm-names .leader { stroke: #14213d; stroke-width: .8; }

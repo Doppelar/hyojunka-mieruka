@@ -2,6 +2,7 @@
 import type {
   AppData, Comparison, Dataset, DataIssue, Metadata, Prefecture, Source,
 } from "./types";
+import { GUNMA_STATUS } from "./gunma";
 
 const BASES = ["actual", "budget", "estimate", "counterfactual", "unknown", "estimated_baseline", "survey_baseline"];
 const LEVELS = ["national_estimate", "sample_aggregate", "municipality", "municipality_business", "prefecture_survey", "regional_survey"];
@@ -232,6 +233,29 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
       const hasAmount = r.amount_yen !== null;
       if (hasAmount && (!isNum(r.amount_yen) || !Number.isInteger(r.amount_yen) || r.amount_yen < 0)) c.fail(id, "amount_yen", "金額が0以上の整数円ではありません");
       if ((r.status === "confirmed") !== hasAmount) c.fail(id, "amount_yen", "確認済みの行だけが金額を持てます（未確認を0にしない）");
+    }
+  }
+  const gm = body.gunma;
+  if (!isObj(gm) || typeof gm.as_of !== "string" || !Array.isArray(gm.municipalities) || !Array.isArray(gm.records)) {
+    c.fail(null, "gunma", "群馬県の市町村データの形が不正です");
+  } else {
+    const codes = new Set<unknown>();
+    for (const m of gm.municipalities as unknown[]) {
+      if (!isObj(m) || typeof m.code !== "string" || typeof m.name !== "string" || !GUNMA_STATUS.includes(m.status as never) || !Array.isArray(m.actual_fiscal_years))
+        c.fail(isObj(m) && typeof m.code === "string" ? m.code : null, "gunma.municipalities", "市町村の行の形が不正です");
+      else codes.add(m.code);
+    }
+    const ids = new Set((gm.records as unknown[]).map((r) => (isObj(r) ? r.id : null)));
+    for (const r of gm.records as unknown[]) {
+      const id = isObj(r) && typeof r.id === "string" ? r.id : null;
+      if (!isObj(r) || !id) { c.fail(null, "gunma.records", "行の形が不正です"); continue; }
+      if (!codes.has(r.municipality_code)) c.fail(id, "municipality_code", "35市町村の一覧にない団体です");
+      if (!isNum(r.fiscal_year)) c.fail(id, "fiscal_year", "年度が数値ではありません");
+      if (!isNum(r.amount_yen) || !Number.isInteger(r.amount_yen) || r.amount_yen === 0) c.fail(id, "amount_yen", "金額が0でない整数円ではありません（未確認の年度は行を作りません）");
+      else if (r.amount_yen < 0 && r.basis !== "補正予算減額") c.fail(id, "amount_yen", "負の金額は補正予算減額だけです");
+      if (r.aggregation_role !== "独立項目" && r.aggregation_role !== "内数") c.fail(id, "aggregation_role", "独立項目／内数ではありません");
+      if ((r.aggregation_role === "内数") !== (typeof r.parent_id === "string" && ids.has(r.parent_id))) c.fail(id, "parent_id", "内数の行は親の行を指す必要があります");
+      if (typeof r.source_url !== "string" || !/^https?:\/\//.test(r.source_url)) c.fail(id, "source_url", "出典URLがありません");
     }
   }
   const all = [...issues, ...c.issues];

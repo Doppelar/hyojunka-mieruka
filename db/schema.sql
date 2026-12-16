@@ -147,3 +147,41 @@ create table if not exists municipal_finance (
   foreign key (municipality_code, series) references finance_series(municipality_code, series),
   unique (municipality_code, series, fiscal_year, cost_category, amount_kind)
 );
+
+-- 群馬県35市町村の情報システム経費（一次速報）。data/gunma/gunma_system_costs.json から入れる
+create table if not exists gunma_survey (
+  id int primary key check (id = 1),
+  as_of date not null,
+  status text not null
+);
+
+create table if not exists gunma_municipalities (
+  municipality_code char(6) primary key references municipalities(code),
+  status text not null check (status in ('決算実績あり', '予算・契約・答弁のみ', '具体額未特定')),
+  actual_fiscal_years int[] not null,
+  numeric_records int not null check (numeric_records >= 0),
+  source_url text,
+  note text not null
+);
+
+-- 金額は資料で確認できた行だけ（未確認の年度は行を作らない＝nullのまま。0は入れない）。
+-- 補正予算の減額だけは負の値を持てる
+create table if not exists gunma_cost_records (
+  id text primary key,
+  municipality_code char(6) not null references gunma_municipalities(municipality_code),
+  fiscal_year int not null check (fiscal_year between 2000 and 2100),
+  item text not null,
+  amount_yen bigint not null,
+  basis text not null,
+  cost_category text not null,
+  aggregation_role text not null check (aggregation_role in ('独立項目', '内数')),
+  parent_id text references gunma_cost_records(id) deferrable initially deferred,
+  period text not null,
+  tax_basis text not null,
+  source_url text not null,
+  source_page text,
+  note text not null,
+  checked_on date not null,
+  check (amount_yen <> 0 and (amount_yen > 0 or basis = '補正予算減額')),
+  check ((aggregation_role = '内数') = (parent_id is not null))
+);
