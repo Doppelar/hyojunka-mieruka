@@ -3,6 +3,7 @@ import type { AppData, Basis } from "../types";
 import { BASIS_LABEL, changePct, fiscalYear, formatChange, formatOku, formatRatio, formatYen, totalRatio } from "../calc";
 import { Direction } from "../components";
 import { FinancePanel } from "./Finance";
+import { NationalTotals } from "./NationalTotals";
 import { formatManYen, surveyYears, yearStatus, YEAR_STATUS_LABEL, type YearStatus } from "../survey";
 
 const FIN_KIND: Record<string, string> = { initial_budget: "当初予算", revised_budget: "補正後予算", settlement: "決算" };
@@ -36,6 +37,9 @@ export function Years({
   return (
     <section aria-labelledby="h-years">
       <h2 id="h-years">年度別の集計</h2>
+      <NationalTotals data={data} openSurvey={openSurvey} />
+
+      <h3>比較事例（自治体・業務の比較レコード）の年度別</h3>
       <div className="lead-box">
         年度と金額の両方が資料に書かれている自治体・業務の値だけを、データベースで年度ごとに足し合わせたものです。全国の合計ではありません。
       </div>

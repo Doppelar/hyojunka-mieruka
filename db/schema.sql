@@ -192,6 +192,16 @@ create table if not exists survey_records (
   check ((aggregation_role = '内数') = (parent_id is not null))
 );
 
+alter table survey_records add column if not exists exclude_reason text;
+
+-- 成果説明書の事業の財源（歳入決算を確かめたものではない）
+create table if not exists survey_funding (
+  record_id text not null references survey_records(id),
+  category text not null,
+  amount_yen bigint not null check (amount_yen >= 0),
+  note text not null
+);
+
 create table if not exists survey_year_coverage (
   municipality_code char(6) not null references survey_municipalities(municipality_code),
   fiscal_year int not null,

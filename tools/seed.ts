@@ -86,6 +86,7 @@ await sql.query("drop table if exists gunma_cost_records, gunma_municipalities, 
 const j = (v: unknown) => JSON.stringify(v);
 await sql.transaction([
   sql.query("delete from survey_year_coverage"),
+  sql.query("delete from survey_funding"),
   sql.query("delete from survey_records"),
   sql.query("delete from survey_municipalities"),
   sql.query("delete from survey_prefectures"),
@@ -182,13 +183,18 @@ await sql.transaction([
   ),
   sql.query(
     `insert into survey_records (id, municipality_code, fiscal_year, fiscal_year_label, item, amount_yen, original_value, original_unit,
-       basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note)
+       basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note, exclude_reason)
      select id, municipality_code, fiscal_year, fiscal_year_label, item, amount_yen, original_value, original_unit,
-       basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note
+       basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note, exclude_reason
      from jsonb_to_recordset($1::jsonb) as t(id text, municipality_code text, fiscal_year int, fiscal_year_label text, item text,
        amount_yen bigint, original_value text, original_unit text, basis text, basis_label text, flow text, cost_category text,
-       aggregation_role text, parent_id text, period text, source_url text, source_page text, note text)`,
+       aggregation_role text, parent_id text, period text, source_url text, source_page text, note text, exclude_reason text)`,
     [j(surveys.records)],
+  ),
+  sql.query(
+    `insert into survey_funding (record_id, category, amount_yen, note)
+     select record_id, category, amount_yen, note from jsonb_to_recordset($1::jsonb) as t(record_id text, category text, amount_yen bigint, note text)`,
+    [j(surveys.funding)],
   ),
   sql.query(
     `insert into survey_year_coverage (municipality_code, fiscal_year, status)
@@ -205,7 +211,7 @@ const dbPair = (await sql.query("select before_fiscal_year, after_fiscal_year, b
 const appPair = pairedTotals(obs);
 const pairOk = dbPair.length === appPair.length && appPair.every((t, i) => Number(dbPair[i].before_yen) === t.before_yen && Number(dbPair[i].after_yen) === t.after_yen);
 const counts = await sql.query(
-  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f, (select count(*) from survey_prefectures) sp, (select count(*) from survey_municipalities) sm, (select count(*) from survey_records) sr, (select count(*) from survey_year_coverage) sc",
+  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f, (select count(*) from survey_prefectures) sp, (select count(*) from survey_municipalities) sm, (select count(*) from survey_records) sr, (select count(*) from survey_year_coverage) sc, (select count(*) from survey_funding) sf",
 );
 console.log("件数", counts[0]);
 console.log("年度別合計", dbFy.map((t) => `${t.fiscal_year}年度 ${Number(t.total_yen).toLocaleString()}円（${t.count}件）`).join(" / "));

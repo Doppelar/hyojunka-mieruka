@@ -3,11 +3,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DANTAI } from "../data/tokutei-data.js";
-import type { SurveyData, SurveyMunicipality, SurveyPrefecture, SurveyRecord, SurveyYearCoverage } from "../src/survey.ts";
+import type { SurveyData, SurveyFunding, SurveyMunicipality, SurveyPrefecture, SurveyRecord, SurveyYearCoverage } from "../src/survey.ts";
 
 interface Meta {
-  pref_code: string; dir: string; format: "simple_json" | "tochigi" | "gunma" | "saitama"; file: string;
-  status_file?: string; coverage_file?: string; report_file?: string; id_prefix?: string; unspecified_note?: string;
+  pref_code: string; dir: string; format: "simple_json" | "itemized" | "gunma" | "saitama"; file: string;
+  status_file?: string; coverage_file?: string; funding_file?: string; report_file?: string; id_prefix?: string; unspecified_note?: string;
+  /** 資料の項目名から内数と分かるのに親の指定がない行（親を指定する） */
+  contained?: { municipality: string; fiscal_year: number; item: string; parent_item: string }[];
+  /** 合計に入れない行（同じ支出を別の範囲で数えた行など）と理由 */
+  exclude_from_total?: { municipality: string; fiscal_year: number; item: string; reason: string }[];
   as_of: string; status: string; summary: string; notes: string[];
 }
 
@@ -62,6 +66,7 @@ export function loadSurveys(root: string): SurveyData {
   const municipalities: SurveyMunicipality[] = [];
   const records: SurveyRecord[] = [];
   const coverage: SurveyYearCoverage[] = [];
+  const funding: SurveyFunding[] = [];
 
   for (const m of metas) {
     const dir = path.join(base, m.dir);
@@ -82,7 +87,7 @@ export function loadSurveys(root: string): SurveyData {
     const rec = (r: Partial<SurveyRecord> & Pick<SurveyRecord, "id" | "municipality_code" | "item" | "basis_label">): SurveyRecord => ({
       fiscal_year: null, fiscal_year_label: "", amount_yen: null, original_value: null, original_unit: null,
       basis: normalizeBasis(r.basis_label, r.item), flow: "歳出", cost_category: "", aggregation_role: r.parent_id ? "内数" : "独立項目",
-      parent_id: null, period: "単年度", source_url: null, source_page: null, note: "", ...r,
+      parent_id: null, period: "単年度", source_url: null, source_page: null, note: "", exclude_reason: null, ...r,
     });
 
     if (m.format === "gunma") {
@@ -126,10 +131,10 @@ export function loadSurveys(root: string): SurveyData {
           source_url: str(r["出典URL"]) || null, note: str(r["備考"]),
         }));
       }
-    } else if (m.format === "tochigi") {
+    } else if (m.format === "itemized") {
       const raw = readJson(m.file) as Record<string, unknown>[];
       for (const r of raw) {
-        if (str(r.prefecture) !== "栃木県") throw new Error(`${str(r.record_id)}: 栃木県の行ではありません`);
+        if (str(r.prefecture) !== prefName(m.pref_code)) throw new Error(`${str(r.record_id)}: ${prefName(m.pref_code)}の行ではありません`);
         const rel = str(r.standardization_relation) === "明示" ? "標準化との関係が資料に明示されています。" : "";
         recs.push(rec({
           id: str(r.record_id), municipality_code: codeOf(str(r.municipality)),
@@ -139,17 +144,23 @@ export function loadSurveys(root: string): SurveyData {
           basis_label: str(r.amount_type), flow: str(r.flow) === "歳入" ? "歳入" : "歳出",
           cost_category: str(r.cost_category), parent_id: str(r.parent_id) || null,
           source_url: str(r.source_url) || null, source_page: str(r.pdf_page) || null,
-          note: [rel, str(r.notes), str(r.source_document) ? `資料：${str(r.source_document)}` : ""].filter(Boolean).join(" "),
+          note: [rel, str(r.notes), str(r.precision) && str(r.precision) !== "原資料の円単位" ? `${str(r.precision)}（円の桁まで正確ではありません）。` : "", str(r.source_document) ? `資料：${str(r.source_document)}` : ""].filter(Boolean).join(" "),
         }));
       }
       for (const s of parseCsv(readText(m.status_file!))) {
         const code = codeOf(s.municipality);
-        Object.assign(st(code), { status: s.status, url: s.latest_source_url || null });
+        Object.assign(st(code), { status: s.status, url: s.latest_source_url || s.source_url || null });
         if (s.remaining) st(code).note.push(`残る確認：${s.remaining}`);
       }
       for (const c of parseCsv(readText(m.coverage_file!))) {
         if (c.amount_yen) throw new Error(`欠測管理表に金額があります：${c.municipality} ${c.fiscal_year}`);
-        coverage.push({ municipality_code: codeOf(c.municipality), fiscal_year: Number(c.fiscal_year), status: c.coverage_status });
+        coverage.push({ municipality_code: codeOf(c.municipality), fiscal_year: Number(c.fiscal_year), status: c.coverage_status ?? c.status });
+      }
+      if (m.funding_file) {
+        for (const x of parseCsv(readText(m.funding_file))) {
+          if (!/^\d+$/.test(x.amount_yen)) throw new Error(`財源内訳 ${x.record_id}: 金額が整数円ではありません`);
+          funding.push({ record_id: x.record_id, category: x.funding_category, amount_yen: Number(x.amount_yen), note: x.notes });
+        }
       }
     } else if (m.format === "saitama") {
       let n = 0;
@@ -172,6 +183,18 @@ export function loadSurveys(root: string): SurveyData {
       for (const name of list) st(codeOf(name)).note.push(m.unspecified_note ?? "");
     }
 
+    // 内数の指定と、合計から外す行（surveys.json に理由つきで書いたもの）
+    const find = (x: { municipality: string; fiscal_year: number; item: string }) => {
+      const hits = recs.filter((r) => r.municipality_code === codeOf(x.municipality) && r.fiscal_year === x.fiscal_year && r.item === x.item);
+      if (hits.length !== 1) throw new Error(`${x.municipality} ${x.fiscal_year} 「${x.item}」が1行に決まりません（${hits.length}行）`);
+      return hits[0];
+    };
+    for (const c of m.contained ?? []) {
+      const child = find(c), parent = find({ ...c, item: c.parent_item });
+      Object.assign(child, { parent_id: parent.id, aggregation_role: "内数" });
+    }
+    for (const x of m.exclude_from_total ?? []) find(x).exclude_reason = x.reason;
+
     // 市町村の一覧（県の全市町村）。資料に状態がなければ行から決める
     for (const d of all) {
       const code = d[0];
@@ -191,7 +214,7 @@ export function loadSurveys(root: string): SurveyData {
     });
     records.push(...recs);
   }
-  return { prefectures, municipalities, records, coverage };
+  return { prefectures, municipalities, records, coverage, funding };
 }
 
 /** 取り込んだデータの約束ごとを確かめる。問題の一覧を返す（空なら合格） */
@@ -215,6 +238,7 @@ export function checkSurveys(d: SurveyData): string[] {
     }
     if (!r.source_url) out.push(`${r.id}: 出典URLがありません`);
   }
+  for (const f of d.funding) if (!byId.has(f.record_id)) out.push(`財源内訳: ${f.record_id} がありません`);
   for (const p of d.prefectures) {
     const n = d.municipalities.filter((m) => m.pref_code === p.pref_code).length;
     if (n !== p.municipality_count) out.push(`${p.name}: 市町村数が一致しません`);

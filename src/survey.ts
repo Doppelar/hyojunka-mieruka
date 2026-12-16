@@ -50,7 +50,12 @@ export interface SurveyRecord {
   source_url: string | null;
   source_page: string | null;
   note: string;
+  /** null なら年度の合計に入れてよい。文字があれば合計から外す理由（同じ支出の別範囲の行など） */
+  exclude_reason: string | null;
 }
+
+/** 成果説明書の事業の財源（歳入決算を確かめたものではない） */
+export interface SurveyFunding { record_id: string; category: string; amount_yen: number; note: string }
 
 export interface SurveyYearCoverage { municipality_code: string; fiscal_year: number; status: string }
 
@@ -60,6 +65,7 @@ export interface SurveyData {
   records: SurveyRecord[];
   /** 自治体×年度の確認状況（資料に欠測管理表がある県のみ） */
   coverage: SurveyYearCoverage[];
+  funding: SurveyFunding[];
 }
 
 export const SETTLEMENT = "決算実績";
@@ -67,11 +73,12 @@ export const SETTLEMENT = "決算実績";
 export const YEARLY_BASES = ["決算実績", "当初予算", "当初予算案", "予算"];
 
 /** 指示書で、前年度との比較をしてはいけないと明記された組 */
-export const EXCLUDED_PAIRS: { code: string; name: string; item: string; fiscal_year: number; reason: string }[] = [
+export const EXCLUDED_PAIRS: { code: string; name: string; item: string; prev_year: number; fiscal_year: number; reason: string }[] = [
   {
     code: "104434",
     name: "片品村",
     item: "情報政策事務",
+    prev_year: 2024,
     fiscal_year: 2025,
     reason: "2024年度は通常欄29,016,675円と明許繰越15,081,000円が別行（当年度執行の合計は44,097,675円）。通常欄だけで前年度と比べない",
   },
@@ -113,38 +120,91 @@ export interface YoyPair {
 export interface ExcludedPair { code: string; item: string; fiscal_year: number; reason: string }
 
 /** 選んだ年度とその前年度で、同じ自治体・同じ項目名・同じ区分・単年度の額がそろう組 */
-export function yoyPairs(records: SurveyRecord[], fy: number): { pairs: YoyPair[]; excluded: ExcludedPair[] } {
+export const yoyPairs = (records: SurveyRecord[], fy: number) => pairsBetween(records, fy - 1, fy);
+
+/** 年度 a と年度 b で、同じ自治体・同じ項目名・同じ区分・単年度の額がそろう組（ratio は b÷a） */
+export function pairsBetween(records: SurveyRecord[], a: number, fy: number): { pairs: YoyPair[]; excluded: ExcludedPair[] } {
   const pairs: YoyPair[] = [];
   const excluded: ExcludedPair[] = [];
   for (const cur of records) {
     if (cur.fiscal_year !== fy || !isYearly(cur)) continue;
     const prevs = records.filter(
-      (p) => p.municipality_code === cur.municipality_code && p.fiscal_year === fy - 1 && p.item === cur.item && p.basis === cur.basis && isYearly(p),
+      (p) => p.municipality_code === cur.municipality_code && p.fiscal_year === a && p.item === cur.item && p.basis === cur.basis && isYearly(p),
     );
     if (prevs.length !== 1) continue; // 同名の行が複数あるときは対応がつかないので比べない
     const prev = prevs[0];
-    const ex = EXCLUDED_PAIRS.find((e) => e.code === cur.municipality_code && e.item === cur.item && e.fiscal_year === fy);
+    const ex = EXCLUDED_PAIRS.find((e) => e.code === cur.municipality_code && e.item === cur.item && e.fiscal_year === fy && e.prev_year === a);
     if (ex) { excluded.push({ code: ex.code, item: ex.item, fiscal_year: fy, reason: ex.reason }); continue; }
-    const a = prev.amount_yen as number, b = cur.amount_yen as number;
-    if (a === 0 || b === 0) {
+    const x = prev.amount_yen as number, y = cur.amount_yen as number;
+    if (x === 0 || y === 0) {
       excluded.push({
         code: cur.municipality_code, item: cur.item, fiscal_year: fy,
-        reason: `支出0円の年度があるため比べません（費用削減とは判定しません）。${(b === 0 ? cur : prev).note}`,
+        reason: `支出0円の年度があるため比べません（費用削減とは判定しません）。${(y === 0 ? cur : prev).note}`,
       });
       continue;
     }
-    if (a < 0 || b < 0) continue;
+    if (x < 0 || y < 0) continue;
     pairs.push({
       code: cur.municipality_code,
       item: cur.item,
       basis: cur.basis,
       prev,
       cur,
-      ratio: b / a,
+      ratio: y / x,
       topLevel: prev.aggregation_role === "独立項目" && cur.aggregation_role === "独立項目",
     });
   }
   return { pairs, excluded };
+}
+
+// ---- 年度ごとの合計（収録した市町村の額の単純合計） ----
+// 数えるのは：年度がある・円の額がある・歳出・単年度・親の行（内数は親に含まれるので数えない）・年間の額の区分・合計から外す理由がない行。
+// 決算と予算は別々に足す（同じ年度の決算と予算を足さない）。基金積立は費用ではないので数えず、親に基金積立の内数があればその分を引く。
+export type TotalGroup = "settlement" | "budget";
+export const TOTAL_GROUP_LABEL: Record<TotalGroup, string> = { settlement: "決算", budget: "予算（当初予算など）" };
+export const groupOf = (basis: string): TotalGroup | null =>
+  basis === "決算実績" ? "settlement" : ["当初予算", "当初予算案", "予算"].includes(basis) ? "budget" : null;
+export const isFund = (r: SurveyRecord) => r.cost_category === "基金積立";
+
+export function countable(r: SurveyRecord): boolean {
+  return r.fiscal_year !== null && r.amount_yen !== null && r.flow === "歳出" && r.period === "単年度"
+    && r.aggregation_role === "独立項目" && groupOf(r.basis) !== null && r.exclude_reason === null && !isFund(r);
+}
+
+/** 合計に入れる額。親の行に基金積立の内数があれば、その分を除く */
+export function countedAmount(r: SurveyRecord, records: SurveyRecord[]): number {
+  const fund = records.filter((c) => c.parent_id === r.id && isFund(c) && c.amount_yen !== null).reduce((s, c) => s + (c.amount_yen as number), 0);
+  return (r.amount_yen as number) - fund;
+}
+
+export interface GroupTotal { sum: number; rows: SurveyRecord[]; municipalities: number; prefectures: number }
+
+export function yearTotals(records: SurveyRecord[], prefOf: (code: string) => string): { year: number; groups: Record<TotalGroup, GroupTotal> }[] {
+  return surveyYears(records).map((year) => {
+    const make = (g: TotalGroup): GroupTotal => {
+      const rows = records.filter((r) => r.fiscal_year === year && countable(r) && groupOf(r.basis) === g);
+      return {
+        sum: rows.reduce((s, r) => s + countedAmount(r, records), 0),
+        rows,
+        municipalities: new Set(rows.map((r) => r.municipality_code)).size,
+        prefectures: new Set(rows.map((r) => prefOf(r.municipality_code))).size,
+      };
+    };
+    return { year, groups: { settlement: make("settlement"), budget: make("budget") } };
+  });
+}
+
+/** 2つの年度を、両方の年度に同じ項目・同じ区分の額がある行だけで比べる（顔ぶれをそろえた比較） */
+export function compareYears(records: SurveyRecord[], a: number, b: number) {
+  const { pairs, excluded } = pairsBetween(records, a, b);
+  const usable = pairs.filter((p) => p.topLevel && countable(p.prev) && countable(p.cur));
+  const by = (g: TotalGroup) => {
+    const ps = usable.filter((p) => groupOf(p.basis) === g);
+    const from = ps.reduce((s, p) => s + countedAmount(p.prev, records), 0);
+    const to = ps.reduce((s, p) => s + countedAmount(p.cur, records), 0);
+    return { pairs: ps, from, to, ratio: from > 0 ? to / from : null, municipalities: new Set(ps.map((p) => p.code)).size };
+  };
+  return { settlement: by("settlement"), budget: by("budget"), excluded };
 }
 
 /** 地図の色。親の行（独立項目）の組だけで決める。平均はとらず、増加は最小の倍率で段階分け */

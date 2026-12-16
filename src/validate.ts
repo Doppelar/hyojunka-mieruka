@@ -235,7 +235,7 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
     }
   }
   const sv = body.surveys;
-  if (!isObj(sv) || !Array.isArray(sv.prefectures) || !Array.isArray(sv.municipalities) || !Array.isArray(sv.records) || !Array.isArray(sv.coverage)) {
+  if (!isObj(sv) || !Array.isArray(sv.prefectures) || !Array.isArray(sv.municipalities) || !Array.isArray(sv.records) || !Array.isArray(sv.coverage) || !Array.isArray(sv.funding)) {
     c.fail(null, "surveys", "県別の市町村調査データの形が不正です");
   } else {
     const prefs = new Set<unknown>();
@@ -264,6 +264,10 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
       if ((r.aggregation_role === "内数") !== (typeof r.parent_id === "string" && ids.has(r.parent_id))) c.fail(id, "parent_id", "内数の行は親の行を指す必要があります");
       if (r.flow !== "歳出" && r.flow !== "歳入") c.fail(id, "flow", "歳出／歳入ではありません");
       if (typeof r.source_url !== "string" || !/^https?:\/\//.test(r.source_url)) c.fail(id, "source_url", "出典URLがありません");
+      if (r.exclude_reason !== null && typeof r.exclude_reason !== "string") c.fail(id, "exclude_reason", "合計から外す理由の形が不正です");
+    }
+    for (const f of sv.funding as unknown[]) {
+      if (!isObj(f) || !ids.has(f.record_id) || typeof f.category !== "string" || !isNum(f.amount_yen)) c.fail(null, "surveys.funding", "財源内訳の行の形が不正です");
     }
   }
   const all = [...issues, ...c.issues];

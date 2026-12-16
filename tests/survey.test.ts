@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { amountText, classifyPairs, formatManYen, itemSeries, recordTree, sourceHref, yearStatus, yoyPairs } from "../src/survey";
+import { amountText, classifyPairs, compareYears, countable, countedAmount, formatManYen, itemSeries, recordTree, sourceHref, yearStatus, yearTotals, yoyPairs } from "../src/survey";
 import { checkSurveys, loadSurveys, normalizeBasis, parseCsv } from "../tools/surveys";
 
 const d = loadSurveys(fileURLToPath(new URL("..", import.meta.url)));
@@ -8,9 +8,11 @@ const code = (pref: string, name: string) => d.municipalities.find((m) => m.pref
 const rec = (id: string) => d.records.find((r) => r.id === id)!;
 
 describe("県別調査の取り込み", () => {
-  it("5県の全市町村（茨城44・栃木25・群馬35・埼玉63・長野77）がそろい、約束ごとに違反がない", () => {
-    expect(d.prefectures.map((p) => [p.name, p.municipality_count])).toEqual([["茨城県", 44], ["栃木県", 25], ["群馬県", 35], ["埼玉県", 63], ["長野県", 77]]);
-    expect(d.municipalities).toHaveLength(244);
+  it("6県の全市町村（茨城44・栃木25・群馬35・埼玉63・千葉54・長野77）がそろい、約束ごとに違反がない", () => {
+    expect(d.prefectures.map((p) => [p.name, p.municipality_count])).toEqual([["茨城県", 44], ["栃木県", 25], ["群馬県", 35], ["埼玉県", 63], ["千葉県", 54], ["長野県", 77]]);
+    expect(d.municipalities).toHaveLength(298);
+    expect(d.records.filter((r) => r.id.startsWith("CB"))).toHaveLength(89);
+    expect(d.coverage.filter((c) => c.municipality_code.startsWith("12"))).toHaveLength(54 * 6);
     expect(checkSurveys(d)).toEqual([]);
   });
   it("未特定の市町村は行を作らない（0円の行にしない）", () => {
@@ -102,5 +104,46 @@ describe("表示用の整形", () => {
     expect(sourceHref({ source_url: "https://example.jp/a.pdf", source_page: "37" })).toBe("https://example.jp/a.pdf#page=37");
     expect(sourceHref({ source_url: "https://example.jp/a.pdf#page=16", source_page: "16" })).toBe("https://example.jp/a.pdf#page=16");
     expect(sourceHref({ source_url: "https://example.jp/a.html", source_page: "3" })).toBe("https://example.jp/a.html");
+  });
+});
+
+describe("全国の年度ごとの合計と年度の比較", () => {
+  const totals = yearTotals(d.records, (c) => c.slice(0, 2));
+  const t = (y: number) => totals.find((x) => x.year === y)!.groups;
+  it("親の行だけを足し、内数・年度不明・円にできない値・歳入・差額は入れない", () => {
+    for (const x of totals) for (const r of [...x.groups.settlement.rows, ...x.groups.budget.rows]) expect(countable(r)).toBe(true);
+    const counted = new Set(totals.flatMap((x) => [...x.groups.settlement.rows, ...x.groups.budget.rows]).map((r) => r.id));
+    expect(counted.has("gm007")).toBe(false); // 太田市の内数
+    expect(counted.has("TC0107")).toBe(false); // 宇都宮市の概数
+    expect([...counted].some((id) => rec(id).fiscal_year === null)).toBe(false);
+  });
+  it("決算と予算は別々に足す（2024年度の決算に予算の行は入らない）", () => {
+    expect(t(2024).settlement.rows.every((r) => r.basis === "決算実績")).toBe(true);
+    expect(t(2024).budget.rows.every((r) => r.basis !== "決算実績")).toBe(true);
+  });
+  it("2021年度の決算は高崎市・中之条町・足利市・松戸市など親の行の単純合計", () => {
+    const sum = t(2021).settlement.rows.reduce((s, r) => s + (r.amount_yen as number), 0);
+    expect(t(2021).settlement.sum).toBe(sum);
+    expect(t(2021).settlement.rows.map((r) => r.id)).toContain("gm001");
+  });
+  it("二重計上のおそれがある行と基金積立は合計に入れない（龍ケ崎市・安曇野市・川口市・勝浦市）", () => {
+    const ids = new Set(t(2024).settlement.rows.map((r) => r.id));
+    const find = (pref: string, name: string, item: string) => d.records.find((r) => r.municipality_code === code(pref, name) && r.item === item)!;
+    expect(ids.has(find("08", "龍ケ崎市", "情報システム経費（委託料・リース料）").id)).toBe(false);
+    expect(find("20", "安曇野市", "電算管理費（情報施策費の内訳）").aggregation_role).toBe("内数");
+    expect(find("11", "川口市", "情報システム費").aggregation_role).toBe("内数");
+    expect(countedAmount(rec("CB0060"), d.records)).toBe(581066588 - 300000000);
+  });
+  it("年度の比較は両方の年度にある同じ項目だけ（2024→2025の決算）", () => {
+    const c = compareYears(d.records, 2024, 2025);
+    expect(c.settlement.pairs.length).toBeGreaterThan(0);
+    expect(c.settlement.pairs.every((p) => p.topLevel && p.prev.fiscal_year === 2024 && p.cur.fiscal_year === 2025)).toBe(true);
+    expect(c.settlement.from).toBe(c.settlement.pairs.reduce((s, p) => s + countedAmount(p.prev, d.records), 0));
+    expect(c.settlement.ratio).toBeCloseTo(c.settlement.to / c.settlement.from, 12);
+    expect(c.settlement.pairs.some((p) => p.code === code("10", "片品村"))).toBe(false);
+  });
+  it("離れた年度どうし（2021→2025）も比べられる", () => {
+    const c = compareYears(d.records, 2021, 2025);
+    expect(c.settlement.pairs.map((p) => p.prev.id)).toContain("gm001");
   });
 });

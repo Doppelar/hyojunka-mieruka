@@ -8,7 +8,7 @@ export async function GET(): Promise<Response> {
   if (!url) return Response.json({ error: "DATABASE_URL が設定されていません" }, { status: 500 });
   const sql = neon(url);
   try {
-    const [meta, sources, prefectures, comparisons, observations, fy, pairs, prefMuni, evidence, fCats, fSeries, fNotes, fRows, sPrefs, sMunis, sRecs, sCov] = await Promise.all([
+    const [meta, sources, prefectures, comparisons, observations, fy, pairs, prefMuni, evidence, fCats, fSeries, fNotes, fRows, sPrefs, sMunis, sRecs, sCov, sFund] = await Promise.all([
       sql`select key, value from app_meta`,
       sql`select data from sources order by id`,
       sql`select data from prefectures order by code`,
@@ -35,9 +35,10 @@ export async function GET(): Promise<Response> {
       sql`select s.municipality_code as code, s.pref_code, m.name, s.status, s.note, s.source_url
           from survey_municipalities s join municipalities m on m.code = s.municipality_code order by s.municipality_code`,
       sql`select id, municipality_code, fiscal_year, fiscal_year_label, item, amount_yen::text, original_value, original_unit,
-            basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note
+            basis, basis_label, flow, cost_category, aggregation_role, parent_id, period, source_url, source_page, note, exclude_reason
           from survey_records order by municipality_code, fiscal_year nulls last, id`,
       sql`select municipality_code, fiscal_year, status from survey_year_coverage order by municipality_code, fiscal_year`,
+      sql`select record_id, category, amount_yen::text, note from survey_funding order by record_id, category`,
     ]);
     const m = Object.fromEntries(meta.map((r) => [r.key, r.value]));
     const body = {
@@ -72,6 +73,7 @@ export async function GET(): Promise<Response> {
         municipalities: sMunis,
         records: sRecs.map((r) => ({ ...r, amount_yen: num(r.amount_yen) })),
         coverage: sCov,
+        funding: sFund.map((r) => ({ ...r, amount_yen: num(r.amount_yen) })),
       },
     };
     return Response.json(body, { headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=86400" } });

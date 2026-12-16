@@ -297,3 +297,15 @@ fieldset.year-pick label.on .muted { color: #d9deea; }
 .plain-list.tight li { margin: 0; }
 .gunma-table tr.sel-row { background: #fff6d6; }
 .map.gunma .gm-names .leader { stroke: #14213d; stroke-width: .8; }
+
+/* 全国の年度ごとの合計 */
+.national .nt-row { border-bottom: 1px solid #e3e7ee; padding: 8px 0; }
+.nt-bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 15em); gap: 8px; align-items: center; margin: 3px 0; }
+.nt-bar .bar-track { height: 18px; background: #f0f2f6; border-radius: 4px; position: relative; overflow: hidden; display: block; }
+.nt-bar .bar { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.nt-label { font-size: .88rem; color: var(--ink-2); }
+.nt-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 12px; }
+.nt-pick select { font: inherit; padding: 6px 8px; min-height: 40px; }
+.nt-cmp { border: 1px solid #e3e7ee; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+h3.nt-cmp-h { margin-top: 24px; }
+@media (max-width: 600px) { .nt-bar { grid-template-columns: 1fr; gap: 2px; } }
