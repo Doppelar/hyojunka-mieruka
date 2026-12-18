@@ -1,0 +1,116 @@
+{
+  "data_as_of": "2026-12-18",
+  "note": "自治体ごとの移行状況と、資料で確かめた経費。amounts は公表資料で金額とページを確認したものだけ。unverified は調査メモのうち、出典の照合がまだ済んでいないもの（数値の根拠リンク未登録）",
+  "municipalities": [
+    {
+      "code": "382019",
+      "status_label": "一部移行完了",
+      "migration": "住民記録・印鑑登録は移行完了。選挙・国民年金・税4分野・介護などは令和7年度、国民健康保険は令和8年度、障がい・生活保護などは令和9年度、戸籍・戸籍の附票・就学は令和9年度以降の予定です（計画）。",
+      "cost": "情報システム運用事業の予算（一般会計）は、令和6年度 14.19億円、令和7年度 18.22億円、令和8年度 20.37億円（予算）。令和8年度は本体 19.35億円と、新規分（公民館・学校施設等のオンライン予約システム導入等）1.02億円の合計です。",
+      "unconfirmed": "この予算のうち標準化の分だけは切り分けられません。運用経費が移行前後でどう変わったかは未確認です。いずれも予算額で支出額ではないため、この増え方をそのまま「標準化で運用経費が増えた」とは読めません。",
+      "unverified": [],
+      "sources": [
+        { "label": "松山市「マイナンバー利用事務系システムの標準化方針」（2026年3月改訂）6．スケジュール", "url": "https://www.city.matsuyama.ehime.jp/shisei/keikaku/kodojohoka/digital_policy.files/hyojyunka1.7.pdf", "page": 6 }
+      ]
+    },
+    {
+      "code": "384020",
+      "status_label": "計画あり",
+      "migration": "DX計画（アクションプラン）で、住民記録・税・福祉等の20業務を、国が定める期限の令和7年度末までに標準化対応システムへ移行するとしています（計画）。",
+      "cost": "",
+      "unconfirmed": "全業務の移行が完了したことを示す公式文書は、確認できていません。",
+      "unverified": ["情報管理費の予算は、令和8年度 2.109億円（調査メモ。出典の照合は未了）"],
+      "sources": [
+        { "label": "砥部町「第２次砥部町DX推進計画（アクションプラン）」令和7年5月", "url": "https://www.town.tobe.ehime.jp/material/files/group/4/actionplan.pdf", "page": 4 }
+      ]
+    },
+    {
+      "code": "384011",
+      "status_label": "令和8年度に完了予定",
+      "migration": "令和8年度当初予算の概要で、「令和８年度は、全業務の標準準拠システムへの移行を完了します」と予定を公表しています（予定）。",
+      "cost": "地方公共団体情報システム標準化・共通化の事業費（当初予算）は、令和7年度 1.437億円、令和8年度 1.380億円。令和8年度の内訳は、データ移行・運用テスト・職員研修などの移行経費 1.150億円、ガバメントクラウド利用料等 2,306万円です。戸籍システム標準化・共通化作業は別事業（戸籍住民基本台帳等管理）に別計上（令和7年度 1,005万円、令和8年度 153万円）のため、この事業費は標準化関係の総額ではありません。",
+      "unconfirmed": "移行後の運用経費が移行前と比べてどうなるかは、未確認です。",
+      "unverified": [],
+      "sources": [
+        { "label": "松前町「令和８年度 当初予算の概要」地方公共団体情報システム標準化・共通化", "url": "https://www.town.masaki.ehime.jp/uploaded/life/34934_108872_misc.pdf", "page": 26 }
+      ]
+    },
+    {
+      "code": "382159",
+      "status_label": "予算で移行を確認",
+      "migration": "令和7年度当初予算に「基幹系システム標準化対応事業」が計上され、移行に取り組んでいることは確認できます。",
+      "cost": "基幹系システム運用管理費の当初予算は、令和6年度 7,111万円、令和7年度 2.572億円（うち基幹系システム標準化対応事業 2.031億円）、令和8年度 1.373億円。令和7年度分は3月補正で 3,237万円減額され、補正後 2.248億円です。",
+      "unconfirmed": "完了時期と、業務ごとの進み具合は未確認です。令和7年度の増額は移行対応の費用を含むため、運用経費の増減とは読み替えられません。",
+      "unverified": [],
+      "sources": [
+        { "label": "東温市「令和7年度当初予算の主な内容」", "url": "https://www.city.toon.ehime.jp/uploaded/life/26807_72307_misc.pdf", "page": 12 }
+      ]
+    },
+    {
+      "code": "383864",
+      "status_label": "費用計上を確認",
+      "migration": "令和7年度一般会計予算の議会審査で、電算処理費が「かなりの予算」となっていることについて質疑があり、イニシャルコストの国費負担やランニングコスト（回線使用料・保守料）の削減が議論されています。",
+      "cost": "",
+      "unconfirmed": "移行の完了時期は未確認です。",
+      "unverified": [
+        "令和7年度当初予算の提案説明で、20業務をガバメントクラウドへ移行する費用（運用も含む）の計上が確認できる（調査メモ。出典の照合は未了）",
+        "電算処理費の予算は、令和8年度 1.192億円（調査メモ。出典の照合は未了）"
+      ],
+      "sources": [
+        { "label": "久万高原町「令和7年第2回久万高原町議会定例会」会議録（令和7年3月14日）予算審査の報告", "url": "https://www.kumakogen.jp/uploaded/attachment/13486.pdf", "page": 47 }
+      ]
+    },
+    {
+      "code": "382108",
+      "status_label": "移行途中",
+      "migration": "国民年金に関する事務の特定個人情報保護評価書（令和8年2月13日）に、「令和8年9月標準化移行に合わせてガバメントクラウドへの接続開始予定」と記載されています（予定）。全20業務が一斉に開始するとは、この資料だけでは断定できません。",
+      "cost": "",
+      "unconfirmed": "全業務の移行完了時期と、移行後の運用経費は未確認です。",
+      "unverified": [
+        "令和7年度当初予算に、住民情報システム標準化業務等委託料 9,496万円、ガバメントクラウド利用料など 1,993万円が計上。戸籍総合システム標準化委託料等は別計上。その後、補正で 6,403万円の減額と繰越（調査メモ。出典の照合は未了）"
+      ],
+      "sources": [
+        { "label": "伊予市「特定個人情報保護評価書（基礎項目評価書）10 国民年金に関する事務」変更箇所", "url": "https://www.city.iyo.lg.jp/soumukikaku/shisei/jouhou/pia/documents/110.pdf", "page": 7 }
+      ]
+    },
+    {
+      "code": "261009",
+      "status_label": "5分野移行済み",
+      "migration": "住民基本台帳・印鑑登録・就学の3分野は令和7年1月に、戸籍・戸籍の附票の2分野は令和8年1月に標準化移行済みです。選挙人名簿管理は令和9年6月の移行を目指し、令和7年12月に移行作業に着手。生活保護を除く13分野は令和8年度に移行作業に着手し、4分野は令和10年度、9分野（税4分野・介護保険・障害者福祉・国民健康保険・後期高齢者医療・国民年金）は令和11年度の移行が目標です。生活保護は移行スケジュールを検討中です（令和8年1月 総務消防委員会資料）。",
+      "cost": "",
+      "unconfirmed": "運用経費全体が移行前後でどう変わるかは、未確認です。委員会資料では、市を含む全国の4割を超える自治体（指定都市は全20都市）で、令和7年度末までの完全移行が見込めない状況とされています。",
+      "unverified": [
+        "標準化・共通化対応の予算は、令和8年度 2.212億円。総合企画局所管の項目で、市全体の総額ではない（調査メモ。出典の照合は未了）",
+        "税務は令和12年1月の本稼働が目標（調査メモ。委員会資料の「令和11年度の移行目標」と矛盾はしない）"
+      ],
+      "sources": [
+        { "label": "京都市総合企画局「自治体情報システム標準化の取組状況について」総務消防委員会資料（令和8年1月）", "url": "https://www2.city.kyoto.lg.jp/shikai/img/iinkai/soumushoubou/R07/date/080119_%20souki.pdf", "page": 4 }
+      ]
+    },
+    {
+      "code": "182010",
+      "status_label": "令和8年1月に移行（未照合）",
+      "migration": "",
+      "cost": "",
+      "unconfirmed": "下の調査メモは、出典の照合がまだ済んでいません。経費比較は積算であり、予算でも支出でもありません。移行前の運用経費との比較ではなく、「どの環境で動かすか」の比較です。",
+      "unverified": [
+        "令和8年1月に、基幹系システムを標準準拠システムへ移行したと記載がある。ガバメントクラウドを使わない方針も公表しているが、これは稼働環境の話で、データ連携のための接続は行うとしている（調査メモ。出典の照合は未了）",
+        "経費比較（戸籍・戸籍の附票を除く18業務、積算・税抜き）：ランニングコストは独自環境で 6.170億円／年、ガバメントクラウド利用時で 7.567億円／年。戸籍・戸籍の附票は別積算（調査メモ。出典の照合は未了）"
+      ],
+      "sources": []
+    }
+  ],
+  "amounts": [
+    { "id": "MY-IS-2024", "code": "382019", "item": "情報システム運用事業（一般会計）", "fiscal_year": 2024, "amount_kind": "initial_budget", "amount_yen": 1419367000, "source_url": "https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/R06tousyo.files/04_R6_jigyou_gaiyo.pdf", "source_label": "松山市「令和6年度当初予算 事業概要」", "source_page": 77, "note": "標準化分は切り分けられない" },
+    { "id": "MY-IS-2025", "code": "382019", "item": "情報システム運用事業（一般会計）", "fiscal_year": 2025, "amount_kind": "initial_budget", "amount_yen": 1822111000, "source_url": "https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/14591120250213.files/04_R7_jigyou_gaiyo.pdf", "source_label": "松山市「令和7年度当初予算 事業概要」", "source_page": 79, "note": "標準化分は切り分けられない" },
+    { "id": "MY-IS-2026", "code": "382019", "item": "情報システム運用事業（一般会計）", "fiscal_year": 2026, "amount_kind": "initial_budget", "amount_yen": 2037042000, "source_url": "https://www.city.matsuyama.ehime.jp/shisei/zaisei/yosan/R8tousyo.files/04_R8_jigyou_gaiyo.pdf", "source_label": "松山市「令和8年度当初予算 事業概要」", "source_page": 83, "note": "本体 1,935,495千円（p.83）＋【新規】公民館・学校施設等のオンライン予約システム導入等分 101,547千円（p.18ほか）の合計。標準化分は切り分けられない" },
+    { "id": "MS-HY-2025", "code": "384011", "item": "地方公共団体情報システム標準化・共通化（事業費）", "fiscal_year": 2025, "amount_kind": "initial_budget", "amount_yen": 143715000, "source_url": "https://www.town.masaki.ehime.jp/uploaded/life/31468_98445_misc.pdf", "source_label": "松前町「令和７年度 当初予算の概要」", "source_page": 27, "note": "戸籍システム標準化作業は別事業" },
+    { "id": "MS-HY-2026", "code": "384011", "item": "地方公共団体情報システム標準化・共通化（事業費）", "fiscal_year": 2026, "amount_kind": "initial_budget", "amount_yen": 138024000, "source_url": "https://www.town.masaki.ehime.jp/uploaded/life/34934_108872_misc.pdf", "source_label": "松前町「令和８年度 当初予算の概要」", "source_page": 26, "note": "移行経費 114,961千円、ガバメントクラウド利用料等 23,063千円を含む。戸籍システム標準化作業は別事業" },
+    { "id": "MS-KS-2025", "code": "384011", "item": "戸籍システム標準化・共通化作業（戸籍住民基本台帳等管理の内数）", "fiscal_year": 2025, "amount_kind": "initial_budget", "amount_yen": 10054000, "source_url": "https://www.town.masaki.ehime.jp/uploaded/life/31468_98445_misc.pdf", "source_label": "松前町「令和７年度 当初予算の概要」", "source_page": 39, "note": "上の事業費とは別計上。合算しない" },
+    { "id": "MS-KS-2026", "code": "384011", "item": "戸籍システム標準化・共通化作業（戸籍住民基本台帳等管理の内数）", "fiscal_year": 2026, "amount_kind": "initial_budget", "amount_yen": 1528000, "source_url": "https://www.town.masaki.ehime.jp/uploaded/life/34934_108872_misc.pdf", "source_label": "松前町「令和８年度 当初予算の概要」", "source_page": 37, "note": "上の事業費とは別計上。合算しない" },
+    { "id": "TO-KK-2024", "code": "382159", "item": "基幹系システム運用管理費", "fiscal_year": 2024, "amount_kind": "initial_budget", "amount_yen": 71111000, "source_url": "https://www.city.toon.ehime.jp/uploaded/life/22443_56980_misc.pdf", "source_label": "東温市「令和6年度当初予算の主な内容」", "source_page": 12, "note": null },
+    { "id": "TO-KK-2025", "code": "382159", "item": "基幹系システム運用管理費", "fiscal_year": 2025, "amount_kind": "initial_budget", "amount_yen": 257207000, "source_url": "https://www.city.toon.ehime.jp/uploaded/life/26807_72307_misc.pdf", "source_label": "東温市「令和7年度当初予算の主な内容」", "source_page": 12, "note": "うち基幹系システム標準化対応事業 203,083千円" },
+    { "id": "TO-KK-2025R", "code": "382159", "item": "基幹系システム運用管理費", "fiscal_year": 2025, "amount_kind": "revised_budget", "amount_yen": 224834000, "source_url": "https://www.city.toon.ehime.jp/uploaded/life/28702_94267_misc.pdf", "source_label": "東温市「令和7年度3月補正予算の概要」", "source_page": 2, "note": "3月補正 △32,373千円後の累計予算額" },
+    { "id": "TO-KK-2026", "code": "382159", "item": "基幹系システム運用管理費", "fiscal_year": 2026, "amount_kind": "initial_budget", "amount_yen": 137266000, "source_url": "https://www.city.toon.ehime.jp/uploaded/life/31522_93852_misc.pdf", "source_label": "東温市「令和8年度当初予算の主な内容」", "source_page": 10, "note": null }
+  ]
+}

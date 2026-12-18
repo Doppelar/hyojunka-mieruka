@@ -234,6 +234,27 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
       if ((r.status === "confirmed") !== hasAmount) c.fail(id, "amount_yen", "確認済みの行だけが金額を持てます（未確認を0にしない）");
     }
   }
+  const st = body.status;
+  if (!isObj(st) || !Array.isArray(st.municipalities) || !Array.isArray(st.amounts)) {
+    c.fail(null, "status", "移行状況データの形が不正です");
+  } else {
+    const codes = new Set<string>();
+    for (const m of st.municipalities as unknown[]) {
+      if (!isObj(m) || typeof m.code !== "string" || typeof m.name !== "string" || typeof m.status_label !== "string" || !isStrArr(m.unverified) || !Array.isArray(m.sources)) {
+        c.fail(isObj(m) && typeof m.code === "string" ? m.code : null, "status.municipalities", "移行状況の行の形が不正です");
+        continue;
+      }
+      codes.add(m.code);
+    }
+    for (const a of st.amounts as unknown[]) {
+      const id = isObj(a) && typeof a.id === "string" ? a.id : null;
+      if (!isObj(a) || !id) { c.fail(null, "status.amounts", "経費の行の形が不正です"); continue; }
+      if (!codes.has(String(a.code))) c.fail(id, "code", "移行状況にない団体です");
+      if (!isNum(a.amount_yen) || !Number.isInteger(a.amount_yen) || a.amount_yen <= 0) c.fail(id, "amount_yen", "金額が正の整数円ではありません");
+      if (!["initial_budget", "revised_budget", "settlement", "estimate"].includes(String(a.amount_kind))) c.fail(id, "amount_kind", "金額の区分が不正です");
+      if (typeof a.source_url !== "string" || !a.source_url) c.fail(id, "source_url", "出典がありません");
+    }
+  }
   const sv = body.surveys;
   if (!isObj(sv) || !Array.isArray(sv.prefectures) || !Array.isArray(sv.municipalities) || !Array.isArray(sv.records) || !Array.isArray(sv.coverage) || !Array.isArray(sv.funding)) {
     c.fail(null, "surveys", "県別の市町村調査データの形が不正です");

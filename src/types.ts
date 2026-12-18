@@ -173,7 +173,40 @@ export interface FinanceData {
   rows: FinanceRow[];
 }
 
+/** 自治体ごとの移行状況（文章）と、公表資料で金額・ページを確かめた経費 */
+export interface StatusMunicipality {
+  code: string;
+  name: string;
+  pref_code: string;
+  status_label: string;
+  migration: string;
+  cost: string;
+  unconfirmed: string;
+  /** 調査メモのうち、出典の照合がまだ済んでいないもの */
+  unverified: string[];
+  sources: { label: string; url: string; page: number | null }[];
+}
+
+export interface StatusAmount {
+  id: string;
+  code: string;
+  item: string;
+  fiscal_year: number | null;
+  amount_kind: "initial_budget" | "revised_budget" | "settlement" | "estimate";
+  amount_yen: number;
+  source_url: string;
+  source_label: string;
+  source_page: number | null;
+  note: string | null;
+}
+
+export interface StatusData {
+  municipalities: StatusMunicipality[];
+  amounts: StatusAmount[];
+}
+
 export interface AppData extends Dataset {
+  status: StatusData;
   directionEvidence: DirectionEvidenceRow[];
   finance: FinanceData;
   surveys: SurveyData;

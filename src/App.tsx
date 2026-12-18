@@ -10,6 +10,7 @@ import { SourcesView } from "./views/SourcesView";
 import { Years } from "./views/Years";
 import { Survey } from "./views/Survey";
 import { Kanto } from "./views/Kanto";
+import { Status } from "./views/Status";
 import { buildChange } from "./change";
 import { MapPatterns } from "./maps";
 
@@ -20,6 +21,7 @@ const TABS = [
   { id: "prefectures", label: "増減の全国地図" },
   { id: "years", label: "年度別の集計" },
   { id: "survey", label: "県別・市町村（年度別）" },
+  { id: "status", label: "自治体の移行状況" },
   { id: "sources", label: "出典とデータ" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -131,6 +133,7 @@ export default function App() {
             {tab === "years" && <Years data={state.data} openComparison={openComparison} year={year} setYear={setYear} openSurvey={(p) => { setSurveyPref(p); go("survey"); }} />}
             {tab === "kanto" && <Kanto data={state.data} openSurvey={(p) => { setSurveyPref(p); go("survey"); }} />}
             {tab === "survey" && <Survey data={state.data} pref={surveyPref} setPref={setSurveyPref} year={year} setYear={setYear} />}
+            {tab === "status" && <Status data={state.data} />}
             {tab === "sources" && <SourcesView data={state.data} sources={sources} />}
           </>
         )}

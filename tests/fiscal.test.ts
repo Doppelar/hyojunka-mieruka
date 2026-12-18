@@ -61,6 +61,7 @@ describe("/api/dataset の検証", () => {
     prefMunicipalities: [{ pref_code: "01", municipalities: 179, tokutei_municipalities: 50, tokutei_systems: 200 }],
     directionEvidence: read("direction-evidence.json"),
     surveys: loadSurveys(fileURLToPath(new URL("..", import.meta.url))),
+    status: (({ municipalities, amounts }) => ({ municipalities: municipalities.map((m: object) => ({ ...m, name: "テスト", pref_code: "38" })), amounts }))(read("municipal-status.json")),
     finance: (({ categories, series, municipalities, rows }) => ({ categories, series, municipalities: municipalities.map((m: object) => ({ ...m, name: "高崎市", pref_code: "10" })), rows }))(read("municipal-finance.json")),
   };
   it("正しい応答は通る", () => {
@@ -79,6 +80,12 @@ describe("/api/dataset の検証", () => {
     const r = validateApi({ ...base, finance: { ...base.finance, rows } });
     expect(r.data).toBeNull();
     expect(r.issues.some((i) => i.recordId === "T-SP-2021")).toBe(true);
+  });
+  it("移行状況の経費に0円や出典なしの行があればエラーにする", () => {
+    const amounts = base.status.amounts.map((a: { id: string }) => (a.id === "MY-IS-2024" ? { ...a, amount_yen: 0 } : a.id === "TO-KK-2026" ? { ...a, source_url: "" } : a));
+    const r = validateApi({ ...base, status: { ...base.status, amounts } });
+    expect(r.data).toBeNull();
+    expect(r.issues.map((i) => i.recordId)).toEqual(expect.arrayContaining(["MY-IS-2024", "TO-KK-2026"]));
   });
   it("県別調査の行で、金額も原数値もない行や親のない内数はエラーにする", () => {
     const records = base.surveys.records.map((r) => (r.id === "gm013" ? { ...r, amount_yen: null, original_value: null } : r.id === "gm008" ? { ...r, parent_id: null } : r));

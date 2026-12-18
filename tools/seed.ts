@@ -60,6 +60,25 @@ for (const r of finance.rows) {
   if (!munis.some((m) => m.code === r.municipality_code)) throw new Error(`${r.id}: 団体コードがありません`);
 }
 
+// 自治体ごとの移行状況と、資料で確かめた経費（愛媛県内ほか）
+const status = read("municipal-status.json") as {
+  municipalities: { code: string; status_label: string; migration: string; cost: string; unconfirmed: string; unverified: string[]; sources: { label: string; url: string; page: number | null }[] }[];
+  amounts: { id: string; code: string; amount_kind: string; amount_yen: number; source_url: string; source_label: string }[];
+};
+const statusCodes = new Set<string>();
+for (const m of status.municipalities) {
+  if (!munis.some((x) => x.code === m.code)) throw new Error(`移行状況 ${m.code}: 団体コードがありません`);
+  if (statusCodes.has(m.code)) throw new Error(`移行状況 ${m.code}: 重複しています`);
+  statusCodes.add(m.code);
+  if (!m.status_label || !(m.migration || m.unverified.length)) throw new Error(`移行状況 ${m.code}: 状況の文章がありません`);
+  for (const s of m.sources) if (!/^https:\/\//.test(s.url) || !s.label) throw new Error(`移行状況 ${m.code}: 出典の形が不正です`);
+}
+for (const a of status.amounts) {
+  if (!statusCodes.has(a.code)) throw new Error(`${a.id}: 移行状況にない団体です`);
+  if (!Number.isInteger(a.amount_yen) || a.amount_yen <= 0) throw new Error(`${a.id}: 金額が正の整数円ではありません`);
+  if (!/^https:\/\//.test(a.source_url) || !a.source_label) throw new Error(`${a.id}: 出典がありません`);
+}
+
 // 県別の市町村システム経費調査（一次速報）
 const surveys = loadSurveys(root);
 const surveyIssues = checkSurveys(surveys);
@@ -90,6 +109,8 @@ await sql.transaction([
   sql.query("delete from survey_records"),
   sql.query("delete from survey_municipalities"),
   sql.query("delete from survey_prefectures"),
+  sql.query("delete from municipal_status_amounts"),
+  sql.query("delete from municipal_status"),
   sql.query("delete from municipal_finance"),
   sql.query("delete from finance_municipality_notes"),
   sql.query("delete from finance_series"),
@@ -170,6 +191,19 @@ await sql.transaction([
     [j(finance.rows)],
   ),
   sql.query(
+    `insert into municipal_status (municipality_code, sort, status_label, migration, cost, unconfirmed, unverified, sources)
+     select x->>'code', o::int, x->>'status_label', x->>'migration', x->>'cost', x->>'unconfirmed', x->'unverified', x->'sources'
+     from jsonb_array_elements($1::jsonb) with ordinality as a(x, o)`,
+    [j(status.municipalities)],
+  ),
+  sql.query(
+    `insert into municipal_status_amounts (id, municipality_code, item, fiscal_year, amount_kind, amount_yen, source_url, source_label, source_page, note)
+     select id, code, item, fiscal_year, amount_kind, amount_yen, source_url, source_label, source_page, note
+     from jsonb_to_recordset($1::jsonb) as t(id text, code text, item text, fiscal_year int, amount_kind text, amount_yen bigint,
+       source_url text, source_label text, source_page int, note text)`,
+    [j(status.amounts)],
+  ),
+  sql.query(
     `insert into survey_prefectures (pref_code, name, as_of, status, summary, notes, municipality_count)
      select pref_code, name, as_of::date, status, summary, notes, municipality_count
      from jsonb_to_recordset($1::jsonb) as t(pref_code text, name text, as_of text, status text, summary text, notes jsonb, municipality_count int)`,
@@ -211,7 +245,7 @@ const dbPair = (await sql.query("select before_fiscal_year, after_fiscal_year, b
 const appPair = pairedTotals(obs);
 const pairOk = dbPair.length === appPair.length && appPair.every((t, i) => Number(dbPair[i].before_yen) === t.before_yen && Number(dbPair[i].after_yen) === t.after_yen);
 const counts = await sql.query(
-  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f, (select count(*) from survey_prefectures) sp, (select count(*) from survey_municipalities) sm, (select count(*) from survey_records) sr, (select count(*) from survey_year_coverage) sc, (select count(*) from survey_funding) sf",
+  "select (select count(*) from sources) s, (select count(*) from prefectures) p, (select count(*) from comparisons) c, (select count(*) from municipalities) m, (select count(*) from cost_observations) o, (select count(*) from direction_evidence) e, (select count(*) from municipal_finance) f, (select count(*) from survey_prefectures) sp, (select count(*) from survey_municipalities) sm, (select count(*) from survey_records) sr, (select count(*) from survey_year_coverage) sc, (select count(*) from survey_funding) sf, (select count(*) from municipal_status) ms, (select count(*) from municipal_status_amounts) ma",
 );
 console.log("件数", counts[0]);
 console.log("年度別合計", dbFy.map((t) => `${t.fiscal_year}年度 ${Number(t.total_yen).toLocaleString()}円（${t.count}件）`).join(" / "));

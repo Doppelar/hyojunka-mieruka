@@ -208,3 +208,29 @@ create table if not exists survey_year_coverage (
   status text not null,
   primary key (municipality_code, fiscal_year)
 );
+
+-- 自治体ごとの移行状況（文章）と、公表資料で金額・ページを確かめた経費。調査メモ（出典未照合）は unverified に分けて持つ
+create table if not exists municipal_status (
+  municipality_code char(6) primary key references municipalities(code),
+  sort int not null,
+  status_label text not null,
+  migration text not null,
+  cost text not null,
+  unconfirmed text not null,
+  unverified jsonb not null,
+  sources jsonb not null
+);
+
+-- amount_yen は確認できた金額だけ（0 や推測値は入れない）。出典URLは必須
+create table if not exists municipal_status_amounts (
+  id text primary key,
+  municipality_code char(6) not null references municipal_status(municipality_code),
+  item text not null,
+  fiscal_year int check (fiscal_year between 2000 and 2100),
+  amount_kind text not null check (amount_kind in ('initial_budget', 'revised_budget', 'settlement', 'estimate')),
+  amount_yen bigint not null check (amount_yen > 0),
+  source_url text not null,
+  source_label text not null,
+  source_page int,
+  note text
+);

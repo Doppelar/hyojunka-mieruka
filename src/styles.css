@@ -333,3 +333,12 @@ h3.nt-cmp-h { margin-top: 24px; }
 .kt-big { font-size: 1.1rem; line-height: 1.8; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .map.kanto .kt-dot { fill: var(--c); stroke: #fff; stroke-width: 2; cursor: pointer; }
+
+/* 自治体ごとの移行状況 */
+.status-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 0; }
+.status-head small { font-weight: 400; color: var(--ink-2); }
+.status-dl { display: grid; grid-template-columns: 6em 1fr; gap: 6px 12px; margin: 0 0 12px; }
+.status-dl dt { font-weight: 700; }
+.status-dl dd { margin: 0; max-width: 60em; }
+.col-bar.status-bar { background: #2a6fc9; }
+@media (max-width: 640px) { .status-dl { grid-template-columns: 1fr; } .status-dl dd { margin-bottom: 6px; } }
