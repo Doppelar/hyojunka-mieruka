@@ -221,6 +221,8 @@ create table if not exists municipal_status (
   sources jsonb not null
 );
 
+alter table municipal_status add column if not exists gov_cloud text not null default '';
+
 -- amount_yen は確認できた金額だけ（0 や推測値は入れない）。出典URLは必須
 create table if not exists municipal_status_amounts (
   id text primary key,

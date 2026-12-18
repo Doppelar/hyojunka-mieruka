@@ -180,6 +180,8 @@ export interface StatusMunicipality {
   pref_code: string;
   status_label: string;
   migration: string;
+  /** ガバメントクラウドの利用・方針・利用料（分かった範囲。空なら書かない） */
+  gov_cloud: string;
   cost: string;
   unconfirmed: string;
   /** 調査メモのうち、出典の照合がまだ済んでいないもの */

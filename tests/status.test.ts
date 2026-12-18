@@ -14,8 +14,21 @@ describe("自治体ごとの移行状況", () => {
   });
   it("別計上の項目は合算せず別の項目として持つ", () => {
     const masaki = amountItems(data.amounts, "384011");
-    expect(masaki.map((x) => x.item)).toHaveLength(2);
-    expect(masaki.every((x) => x.rows.length === 2)).toBe(true);
+    expect(masaki.map((x) => x.rows.length)).toEqual([2, 2, 1]);
+  });
+  it("当初予算が1年だけなら棒にせず、決算が2年あれば決算の棒にする。区分の違う額（決算と見込み）は棒に混ぜない", () => {
+    const ainan = amountItems(data.amounts, "385069");
+    expect(ainan[0].barKind).toBe("settlement");
+    expect(ainan[0].bars.map((r) => r.amount_yen)).toEqual([174350222, 209835358]);
+    const kihoku = amountItems(data.amounts, "384887");
+    expect(kihoku[0].rows.map((r) => r.amount_kind)).toEqual(["settlement", "estimate"]);
+    expect(kihoku[0].bars).toEqual([]);
+    expect(amountItems(data.amounts, "382078").every((x) => x.bars.length === 0)).toBe(true);
+  });
+  it("愛媛県の20市町がすべて載り、各団体に出典か調査メモがある", () => {
+    const ehime = data.municipalities.filter((m) => m.code.startsWith("38"));
+    expect(ehime).toHaveLength(20);
+    for (const m of data.municipalities) expect(m.sources.length + m.unverified.length).toBeGreaterThan(0);
   });
   it("松山市の令和8年度は資料の2行（本体＋新規分）の合計", () => {
     const r = data.amounts.find((a) => a.id === "MY-IS-2026");

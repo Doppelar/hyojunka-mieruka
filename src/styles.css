@@ -238,7 +238,7 @@ button.link.offmap, button.link.inline { margin: 0 8px 0 0; padding: 2px 0; }
 .badge.chg-incq { background: repeating-linear-gradient(45deg, #f3b98a 0 4px, #fdf0e3 4px 9px); }
 .badge.chg-mixed { background: #6b4f8a; color: #fff; }
 .layer-row { display: flex; flex-wrap: wrap; gap: 4px 32px; }
-h4.mini { font-size: .95rem; margin: 12px 0 6px; }
+h4.mini, h5.mini { font-size: .95rem; margin: 12px 0 6px; }
 .evidence li { margin-bottom: 6px; }
 .dirtag { font-weight: 700; font-size: .85rem; white-space: nowrap; }
 .dirtag.increase { color: var(--up); }
@@ -335,9 +335,11 @@ h3.nt-cmp-h { margin-top: 24px; }
 .map.kanto .kt-dot { fill: var(--c); stroke: #fff; stroke-width: 2; cursor: pointer; }
 
 /* 自治体ごとの移行状況 */
-.status-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 0; }
+.status-pref { margin: 28px 0 10px; }
+.status-jump { margin: 4px 0; }
+.status-head { font-size: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 0; }
 .status-head small { font-weight: 400; color: var(--ink-2); }
-.status-dl { display: grid; grid-template-columns: 6em 1fr; gap: 6px 12px; margin: 0 0 12px; }
+.status-dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 12px; margin: 0 0 12px; }
 .status-dl dt { font-weight: 700; }
 .status-dl dd { margin: 0; max-width: 60em; }
 .col-bar.status-bar { background: #2a6fc9; }

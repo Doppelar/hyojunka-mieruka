@@ -240,7 +240,7 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
   } else {
     const codes = new Set<string>();
     for (const m of st.municipalities as unknown[]) {
-      if (!isObj(m) || typeof m.code !== "string" || typeof m.name !== "string" || typeof m.status_label !== "string" || !isStrArr(m.unverified) || !Array.isArray(m.sources)) {
+      if (!isObj(m) || typeof m.code !== "string" || typeof m.name !== "string" || typeof m.status_label !== "string" || typeof m.gov_cloud !== "string" || !isStrArr(m.unverified) || !Array.isArray(m.sources)) {
         c.fail(isObj(m) && typeof m.code === "string" ? m.code : null, "status.municipalities", "移行状況の行の形が不正です");
         continue;
       }

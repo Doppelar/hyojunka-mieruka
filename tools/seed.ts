@@ -62,7 +62,7 @@ for (const r of finance.rows) {
 
 // 自治体ごとの移行状況と、資料で確かめた経費（愛媛県内ほか）
 const status = read("municipal-status.json") as {
-  municipalities: { code: string; status_label: string; migration: string; cost: string; unconfirmed: string; unverified: string[]; sources: { label: string; url: string; page: number | null }[] }[];
+  municipalities: { code: string; status_label: string; migration: string; gov_cloud: string; cost: string; unconfirmed: string; unverified: string[]; sources: { label: string; url: string; page: number | null }[] }[];
   amounts: { id: string; code: string; amount_kind: string; amount_yen: number; source_url: string; source_label: string }[];
 };
 const statusCodes = new Set<string>();
@@ -71,6 +71,7 @@ for (const m of status.municipalities) {
   if (statusCodes.has(m.code)) throw new Error(`移行状況 ${m.code}: 重複しています`);
   statusCodes.add(m.code);
   if (!m.status_label || !(m.migration || m.unverified.length)) throw new Error(`移行状況 ${m.code}: 状況の文章がありません`);
+  if (typeof m.gov_cloud !== "string") throw new Error(`移行状況 ${m.code}: gov_cloud がありません`);
   for (const s of m.sources) if (!/^https:\/\//.test(s.url) || !s.label) throw new Error(`移行状況 ${m.code}: 出典の形が不正です`);
 }
 for (const a of status.amounts) {
@@ -191,8 +192,8 @@ await sql.transaction([
     [j(finance.rows)],
   ),
   sql.query(
-    `insert into municipal_status (municipality_code, sort, status_label, migration, cost, unconfirmed, unverified, sources)
-     select x->>'code', o::int, x->>'status_label', x->>'migration', x->>'cost', x->>'unconfirmed', x->'unverified', x->'sources'
+    `insert into municipal_status (municipality_code, sort, status_label, migration, gov_cloud, cost, unconfirmed, unverified, sources)
+     select x->>'code', o::int, x->>'status_label', x->>'migration', x->>'gov_cloud', x->>'cost', x->>'unconfirmed', x->'unverified', x->'sources'
      from jsonb_array_elements($1::jsonb) with ordinality as a(x, o)`,
     [j(status.municipalities)],
   ),

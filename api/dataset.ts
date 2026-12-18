@@ -39,7 +39,7 @@ export async function GET(): Promise<Response> {
           from survey_records order by municipality_code, fiscal_year nulls last, id`,
       sql`select municipality_code, fiscal_year, status from survey_year_coverage order by municipality_code, fiscal_year`,
       sql`select record_id, category, amount_yen::text, note from survey_funding order by record_id, category`,
-      sql`select s.municipality_code as code, m.name, m.pref_code, s.status_label, s.migration, s.cost, s.unconfirmed, s.unverified, s.sources
+      sql`select s.municipality_code as code, m.name, m.pref_code, s.status_label, s.migration, s.gov_cloud, s.cost, s.unconfirmed, s.unverified, s.sources
           from municipal_status s join municipalities m on m.code = s.municipality_code order by s.sort`,
       sql`select id, municipality_code as code, item, fiscal_year, amount_kind, amount_yen::text, source_url, source_label, source_page, note
           from municipal_status_amounts order by municipality_code, item, fiscal_year nulls last, amount_kind`,
