@@ -229,10 +229,14 @@ create table if not exists municipal_status_amounts (
   municipality_code char(6) not null references municipal_status(municipality_code),
   item text not null,
   fiscal_year int check (fiscal_year between 2000 and 2100),
-  amount_kind text not null check (amount_kind in ('initial_budget', 'revised_budget', 'settlement', 'estimate')),
+  amount_kind text not null check (amount_kind in ('initial_budget', 'revised_budget', 'settlement', 'estimate', 'carryover')),
   amount_yen bigint not null check (amount_yen > 0),
   source_url text not null,
   source_label text not null,
   source_page int,
   note text
 );
+
+-- 既にあるテーブルにも区分「繰越明許費」を許す
+alter table municipal_status_amounts drop constraint if exists municipal_status_amounts_amount_kind_check;
+alter table municipal_status_amounts add constraint municipal_status_amounts_amount_kind_check check (amount_kind in ('initial_budget', 'revised_budget', 'settlement', 'estimate', 'carryover'));

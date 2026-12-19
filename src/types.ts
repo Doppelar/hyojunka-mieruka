@@ -194,7 +194,7 @@ export interface StatusAmount {
   code: string;
   item: string;
   fiscal_year: number | null;
-  amount_kind: "initial_budget" | "revised_budget" | "settlement" | "estimate";
+  amount_kind: "initial_budget" | "revised_budget" | "settlement" | "estimate" | "carryover";
   amount_yen: number;
   source_url: string;
   source_label: string;

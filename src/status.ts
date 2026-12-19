@@ -6,6 +6,7 @@ export const AMOUNT_KIND_LABEL: Record<StatusAmount["amount_kind"], string> = {
   revised_budget: "補正後予算",
   settlement: "決算",
   estimate: "見込み",
+  carryover: "繰越明許費",
 };
 
 export interface AmountItem {
@@ -17,7 +18,7 @@ export interface AmountItem {
   barKind: StatusAmount["amount_kind"] | null;
 }
 
-/** 1団体の経費を、項目の出てくる順にまとめる。各項目の行は年度順（年度なしは最後）、同じ年度は当初→補正→決算→見込み */
+/** 1団体の経費を、項目の出てくる順にまとめる。各項目の行は年度順（年度なしは最後）、同じ年度は当初→補正→決算→見込み→繰越 */
 export function amountItems(amounts: StatusAmount[], code: string): AmountItem[] {
   const order = Object.keys(AMOUNT_KIND_LABEL);
   const items = new Map<string, StatusAmount[]>();

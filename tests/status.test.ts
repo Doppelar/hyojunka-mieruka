@@ -25,6 +25,11 @@ describe("自治体ごとの移行状況", () => {
     expect(kihoku[0].bars).toEqual([]);
     expect(amountItems(data.amounts, "382078").every((x) => x.bars.length === 0)).toBe(true);
   });
+  it("高知県は予算額を確かめられた市町村だけを載せ、どれも金額の行を持つ", () => {
+    const kochi = data.municipalities.filter((m) => m.code.startsWith("39"));
+    expect(kochi).toHaveLength(7);
+    for (const m of kochi) expect(data.amounts.some((a) => a.code === m.code)).toBe(true);
+  });
   it("愛媛県の20市町がすべて載り、各団体に出典か調査メモがある", () => {
     const ehime = data.municipalities.filter((m) => m.code.startsWith("38"));
     expect(ehime).toHaveLength(20);

@@ -251,7 +251,7 @@ export function validateApi(body: unknown): { data: AppData | null; issues: Data
       if (!isObj(a) || !id) { c.fail(null, "status.amounts", "経費の行の形が不正です"); continue; }
       if (!codes.has(String(a.code))) c.fail(id, "code", "移行状況にない団体です");
       if (!isNum(a.amount_yen) || !Number.isInteger(a.amount_yen) || a.amount_yen <= 0) c.fail(id, "amount_yen", "金額が正の整数円ではありません");
-      if (!["initial_budget", "revised_budget", "settlement", "estimate"].includes(String(a.amount_kind))) c.fail(id, "amount_kind", "金額の区分が不正です");
+      if (!["initial_budget", "revised_budget", "settlement", "estimate", "carryover"].includes(String(a.amount_kind))) c.fail(id, "amount_kind", "金額の区分が不正です");
       if (typeof a.source_url !== "string" || !a.source_url) c.fail(id, "source_url", "出典がありません");
     }
   }

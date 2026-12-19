@@ -444,6 +444,130 @@
       ]
     },
     {
+      "code": "392022",
+      "status_label": "移行中（繰越）",
+      "migration": "令和7年度一般会計補正予算（第6号）で、「基幹系端末バージョンアップ及び標準システム対応業務」を繰越明許費に追加しています（翌年度に繰り越して行う）。",
+      "gov_cloud": "",
+      "cost": "繰越明許費 559万4千円（端末のバージョンアップと合わせた額で、標準化の分だけは切り分けられません）。",
+      "unconfirmed": "完了の実績と時期、移行経費の総額、運用経費の移行前後の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "室戸市「室戸市議会だより 第120号」令和7年度一般会計補正予算（第6号）",
+          "url": "https://www.city.muroto.kochi.jp/pbfile/m003191/pbf20260202153555_DzM8ICGcFKiG.pdf",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "code": "393037",
+      "status_label": "戸籍・附票は繰越",
+      "migration": "「標準化に伴う戸籍・戸籍附票システム改修業務」を令和7年度から令和8年度へ繰り越して行うと報告されています（繰越明許費繰越計算書）。ほかの業務の進み具合は未確認です。",
+      "gov_cloud": "",
+      "cost": "繰越額 620万円（戸籍・戸籍附票システム改修業務）。",
+      "unconfirmed": "全体の完了時期、ほかの業務、運用経費の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "田野町「田野町議会だより」繰越明許費繰越計算書の報告",
+          "url": "https://tanocho.jp/download/?t=KHN&id=177&fid=2669",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "code": "393070",
+      "status_label": "切替予定（実績未確認）",
+      "migration": "令和7年12月議会の行政報告で、住民情報システムの標準化移行業務は契約済みで順次移行作業中、12月中に標準準拠システムへの切り替えが完了する予定と報告されています（予定）。",
+      "gov_cloud": "令和8年度当初予算にガバメントクラウド使用料 36万円を計上。",
+      "cost": "令和8年度当初予算に、基幹系システム使用料 7,643万円、ガバメントクラウド使用料 36万円。",
+      "unconfirmed": "切り替えが実際に完了したか、対象業務の範囲、運用経費の移行前後の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "芸西村議会 定例会行政報告（令和7年12月）",
+          "url": "https://www.vill.geisei.kochi.jp/gikai/pbfile/m000035/pbf20251201145954_GZ3Xw86a4hn7.pdf",
+          "page": 5
+        },
+        {
+          "label": "芸西村「令和8年度当初予算」",
+          "url": "https://www.vill.geisei.kochi.jp/pbfile/m001950/pbf20260313093030.pdf",
+          "page": 46
+        }
+      ]
+    },
+    {
+      "code": "393860",
+      "status_label": "未確認",
+      "migration": "移行の完了時期と業務数は確認できていません。令和7年度補正予算（第3号）で電算費を減額し、その内訳にガバメントクラウド利用料の減額（△1,293万円）が含まれています。",
+      "gov_cloud": "令和7年度補正予算（第3号）でガバメントクラウド利用料を 1,293万円減額。",
+      "cost": "電算費は令和7年度補正予算（第3号）で 3,740万円減額し、補正後 2.658億円。標準化の分だけは切り分けられません。",
+      "unconfirmed": "完了業務数と時期、ガバメントクラウド利用料の総額、標準化関連予算の総額、運用経費の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "いの町「令和7年度一般会計補正予算（第3号）」",
+          "url": "https://www.town.ino.kochi.jp/pdf/post16179_15.pdf",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "code": "394122",
+      "status_label": "税務は移行（令和8年1月）",
+      "migration": "税務システムの標準化に伴い、令和8年1月5日から税証明書等の様式を変更すると公表しています。ほかの業務の進み具合は未確認です。",
+      "gov_cloud": "",
+      "cost": "自治体情報システム標準化対応支援業務委託料は、令和7年度当初 7,578万円、令和8年度当初 0円（令和8年度当初予算案の概要の前年度比較）。",
+      "unconfirmed": "全体の完了、ガバメントクラウドの利用範囲と利用料、運用経費の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "四万十町「税務システムの標準化に伴う税証明書等の様式変更について」",
+          "url": "https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12111",
+          "page": null
+        },
+        {
+          "label": "四万十町「令和8年度当初予算案の概要」主な増減",
+          "url": "https://www.town.shimanto.lg.jp/download/?t=LD&id=12238&fid=64657",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "code": "392103",
+      "status_label": "ほぼ終了と説明",
+      "migration": "市議会総務常任委員会（令和7年5月26日）で、20業務のシステム移行は令和6年度までにほぼ終了しており、完了していない一部の業務について引き続き準拠を進める、と説明されています。",
+      "gov_cloud": "",
+      "cost": "令和7年度の「システム標準化・共通化対応」の事業費は 2,336万円（委員会での説明）。",
+      "unconfirmed": "全体の完了日、残っている業務、運用経費の比較は未確認です。",
+      "unverified": [
+        "健康管理の標準化の総事業費 28,998千円（令和6年度。調査メモ。挙げられた資料では確認できず）"
+      ],
+      "sources": [
+        {
+          "label": "四万十市議会「総務常任委員会記録」（令和7年5月26日）",
+          "url": "https://city.shimanto.gsl-service.net/_files/00091459/R07-05-26.pdf",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "code": "394289",
+      "status_label": "戸籍・附票は繰越",
+      "migration": "令和7年度一般会計補正予算（第5号）で、「戸籍・戸籍附票標準準拠システム移行業務」を繰越明許費に追加しています。ほかの業務の進み具合は未確認です。",
+      "gov_cloud": "",
+      "cost": "繰越明許費 304万円（戸籍・戸籍附票標準準拠システム移行業務）。",
+      "unconfirmed": "全体の完了時期、ほかの業務、ガバメントクラウド利用、運用経費の比較は未確認です。",
+      "unverified": [],
+      "sources": [
+        {
+          "label": "黒潮町「令和7年度一般会計補正予算（第5号）」第2表 繰越明許費補正",
+          "url": "https://www.town.kuroshio.lg.jp/img/files/pv/sosiki/2025/12/09_07yosansyo_05hosei.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
       "code": "261009",
       "status_label": "5分野移行済み",
       "migration": "住民基本台帳・印鑑登録・就学の3分野は令和7年1月に、戸籍・戸籍の附票の2分野は令和8年1月に標準化移行済みです。選挙人名簿管理は令和9年6月の移行を目指し、令和7年12月に移行作業に着手。生活保護を除く13分野は令和8年度に移行作業に着手し、4分野は令和10年度、9分野（税4分野・介護保険・障害者福祉・国民健康保険・後期高齢者医療・国民年金）は令和11年度の移行が目標です。生活保護は移行スケジュールを検討中です（令和8年1月 総務消防委員会資料）。",
@@ -884,6 +1008,102 @@
       "source_label": "愛南町議会「議員全員協議会会議録」（令和7年9月8日）",
       "source_page": 8,
       "note": "増加は標準化・ガバメントクラウド移行に向けた環境構築によると説明"
+    },
+    {
+      "id": "MR-KS-2025",
+      "code": "392022",
+      "item": "基幹系端末バージョンアップ及び標準システム対応業務",
+      "fiscal_year": 2025,
+      "amount_kind": "carryover",
+      "amount_yen": 5594000,
+      "source_url": "https://www.city.muroto.kochi.jp/pbfile/m003191/pbf20260202153555_DzM8ICGcFKiG.pdf",
+      "source_label": "室戸市「室戸市議会だより 第120号」",
+      "source_page": 4,
+      "note": "令和7年度補正予算（第6号）で追加"
+    },
+    {
+      "id": "TN-KS-2025",
+      "code": "393037",
+      "item": "標準化に伴う戸籍・戸籍附票システム改修業務",
+      "fiscal_year": 2025,
+      "amount_kind": "carryover",
+      "amount_yen": 6200000,
+      "source_url": "https://tanocho.jp/download/?t=KHN&id=177&fid=2669",
+      "source_label": "田野町「田野町議会だより」",
+      "source_page": 5,
+      "note": "令和7年度から令和8年度への繰越額"
+    },
+    {
+      "id": "GS-KS-2026",
+      "code": "393070",
+      "item": "基幹系システム使用料",
+      "fiscal_year": 2026,
+      "amount_kind": "initial_budget",
+      "amount_yen": 76428000,
+      "source_url": "https://www.vill.geisei.kochi.jp/pbfile/m001950/pbf20260313093030.pdf",
+      "source_label": "芸西村「令和8年度当初予算」",
+      "source_page": 47,
+      "note": null
+    },
+    {
+      "id": "GS-GC-2026",
+      "code": "393070",
+      "item": "ガバメントクラウド使用料",
+      "fiscal_year": 2026,
+      "amount_kind": "initial_budget",
+      "amount_yen": 360000,
+      "source_url": "https://www.vill.geisei.kochi.jp/pbfile/m001950/pbf20260313093030.pdf",
+      "source_label": "芸西村「令和8年度当初予算」",
+      "source_page": 46,
+      "note": null
+    },
+    {
+      "id": "IN-DS-2025R",
+      "code": "393860",
+      "item": "電算費",
+      "fiscal_year": 2025,
+      "amount_kind": "revised_budget",
+      "amount_yen": 265843000,
+      "source_url": "https://www.town.ino.kochi.jp/pdf/post16179_15.pdf",
+      "source_label": "いの町「令和7年度一般会計補正予算（第3号）」",
+      "source_page": 21,
+      "note": "補正前 303,245千円、補正 △37,402千円（うちガバメントクラウド利用料 △12,931千円）"
+    },
+    {
+      "id": "ST-HS-2025",
+      "code": "394122",
+      "item": "自治体情報システム標準化対応支援業務委託料",
+      "fiscal_year": 2025,
+      "amount_kind": "initial_budget",
+      "amount_yen": 75779000,
+      "source_url": "https://www.town.shimanto.lg.jp/download/?t=LD&id=12238&fid=64657",
+      "source_label": "四万十町「令和8年度当初予算案の概要」",
+      "source_page": 5,
+      "note": "令和8年度当初は 0円"
+    },
+    {
+      "id": "SC-HK-2025",
+      "code": "392103",
+      "item": "システム標準化・共通化対応（事業費）",
+      "fiscal_year": 2025,
+      "amount_kind": "initial_budget",
+      "amount_yen": 23356000,
+      "source_url": "https://city.shimanto.gsl-service.net/_files/00091459/R07-05-26.pdf",
+      "source_label": "四万十市議会「総務常任委員会記録」（令和7年5月26日）",
+      "source_page": 4,
+      "note": "主要事業概要の事業費として委員会で説明された額"
+    },
+    {
+      "id": "KR-KS-2025",
+      "code": "394289",
+      "item": "戸籍・戸籍附票標準準拠システム移行業務",
+      "fiscal_year": 2025,
+      "amount_kind": "carryover",
+      "amount_yen": 3036000,
+      "source_url": "https://www.town.kuroshio.lg.jp/img/files/pv/sosiki/2025/12/09_07yosansyo_05hosei.pdf",
+      "source_label": "黒潮町「令和7年度一般会計補正予算（第5号）」",
+      "source_page": 11,
+      "note": "第2表 繰越明許費補正（追加）"
     }
   ]
 }
